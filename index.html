@@ -75,6 +75,26 @@ pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
 
 .nav-link { display: inline-flex; align-items: center; border-radius: 9px; padding: 11px 16px; background: #e8f2ff; color: #1249bd; font-weight: 700; text-decoration: none; }
 .nav-link:hover { background: #d8e8ff; }
+
+.results-overview {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px;
+  margin: 0 0 22px; padding: 20px; background: #fff;
+  border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(25,45,75,.05);
+}
+.results-overview h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: 1.2rem; }
+.results-overview p { margin: 6px 0; color: var(--muted); }
+.results-stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.results-stat { min-width: 120px; padding: 12px 14px; background: #eef4ff; border-radius: 11px; }
+.results-stat strong { display: block; color: #1249bd; font-size: 1.55rem; line-height: 1.2; }
+.results-stat span { color: var(--muted); font-size: .84rem; }
+.results-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.results-actions a { display: inline-flex; align-items: center; border-radius: 9px; padding: 9px 13px; background: #e8f2ff; color: #1249bd; font-weight: 700; text-decoration: none; }
+.results-actions a.primary { background: var(--blue); color: white; }
+.results-actions a:hover { filter: brightness(.97); }
+.results-note { align-self: center; padding: 14px 16px; border-left: 4px solid #d97706; background: #fff8e8; border-radius: 9px; color: #684b16; font-size: .92rem; }
+@media (max-width: 720px) { .results-overview { grid-template-columns: 1fr; } }
+
 </style>
 </head>
 <body>
@@ -95,6 +115,26 @@ pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace
   <div class="intro">
     <strong>How to use:</strong> Copy the complete prompt and paste it into Perplexity. The primary search period is 2020 onward; older seminal publications remain eligible as foundational references.
   </div>
+  <section class="results-overview" aria-labelledby="results-overview-title">
+    <div>
+      <h2 id="results-overview-title">Current literature review workspace</h2>
+      <p>The preliminary bibliographic corpus has been consolidated from the nine RQ-specific CSV files. Records remain traceable to their source files and research-question assignments.</p>
+      <div class="results-stats">
+        <div class="results-stat"><strong>384</strong><span>Source records received</span></div>
+        <div class="results-stat"><strong>311</strong><span>Records in consolidated corpus</span></div>
+        <div class="results-stat"><strong>9</strong><span>Research questions covered</span></div>
+      </div>
+      <div class="results-actions">
+        <a class="primary" href="results.html">Open literature results →</a>
+        <a href="corpus_bibliografico_unificado.csv" download>Download unified corpus</a>
+        <a href="referencias_por_RQ.csv" download>Download RQ source records</a>
+      </div>
+    </div>
+    <div class="results-note">
+      <strong>Preliminary corpus — not the final included-study set.</strong><br>
+      Bibliographic verification, full-text assessment and eligibility screening are still pending. Counts must be updated as these stages are completed; they should not yet be reported as final PRISMA results.
+    </div>
+  </section>
   <article class="document" id="prompt-content">
     <h1>SYSTEMATIC LITERATURE REVIEW</h1>
 <h2>Chemical and Biological Data Acquisition, Curation, Quality, and Open Science for QSAR Research</h2>
