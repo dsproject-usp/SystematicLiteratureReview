@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Master prompt for a systematic literature review on chemical and biological data acquisition, curation, quality, and Open Science for QSAR research.">
+<title>Systematic Literature Review — QSAR Research</title>
+<style>
+:root {
+  --ink: #202938; --muted: #637083; --line: #dce3eb; --paper: #ffffff;
+  --bg: #f3f6fa; --blue: #155eef; --blue-dark: #1249bd;
+  --soft: #eef4ff; --green: #16845b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.68 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header {
+  background: linear-gradient(135deg, #102a56, #155eef);
+  color: white; padding: 48px 24px 40px;
+}
+.hero { max-width: 1080px; margin: auto; }
+.eyebrow { text-transform: uppercase; letter-spacing: .13em; font-size: .76rem; opacity: .8; font-weight: 700; }
+h1 { font-size: clamp(2rem, 4.3vw, 3.2rem); line-height: 1.12; max-width: 900px; margin: 14px 0; }
+header p { max-width: 760px; margin: 0; color: #e5edff; }
+main { max-width: 1080px; margin: 28px auto 64px; padding: 0 20px; }
+.toolbar {
+  position: sticky; top: 12px; z-index: 5; display: flex; gap: 10px; flex-wrap: wrap;
+  padding: 12px; margin-bottom: 18px; background: rgba(255,255,255,.94);
+  border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px rgba(25,45,75,.08);
+  backdrop-filter: blur(10px);
+}
+button {
+  border: 0; border-radius: 9px; padding: 11px 16px; font: inherit; font-weight: 700;
+  cursor: pointer; background: var(--blue); color: white;
+}
+button:hover { background: var(--blue-dark); }
+button.secondary { background: #edf1f6; color: var(--ink); }
+button.secondary:hover { background: #e0e7ef; }
+.status { align-self: center; color: var(--green); font-size: .9rem; font-weight: 700; margin-left: auto; }
+.intro {
+  background: var(--soft); border: 1px solid #d6e4ff; border-radius: 14px;
+  padding: 18px 20px; margin-bottom: 20px;
+}
+.document {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 16px;
+  padding: clamp(22px, 4vw, 48px); box-shadow: 0 8px 30px rgba(25,45,75,.05);
+}
+h2 { margin-top: 2.1em; padding-bottom: .35em; border-bottom: 1px solid var(--line); font-size: 1.55rem; line-height: 1.25; }
+h3 { margin-top: 1.7em; font-size: 1.2rem; color: #193b70; }
+h4 { margin-top: 1.35em; font-size: 1.05rem; }
+p { margin: .75em 0; }
+li { margin: .28em 0; padding-left: .15em; }
+ul, ol { padding-left: 1.5rem; }
+strong { color: #172c4d; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: .94rem; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: 10px 12px; border: 1px solid var(--line); min-width: 170px; }
+th { background: #eef4ff; color: #183d79; }
+blockquote { border-left: 4px solid var(--blue); padding-left: 16px; color: var(--muted); }
+footer { color: var(--muted); text-align: center; padding: 24px; font-size: .88rem; }
+@media print {
+  body { background: white; font-size: 10.5pt; }
+  header { background: white; color: black; padding: 0 0 18px; }
+  header p { color: #333; }
+  main { max-width: none; margin: 0; padding: 0; }
+  .toolbar, .intro, footer { display: none !important; }
+  .document { border: 0; box-shadow: none; padding: 0; }
+  h2, h3, h4 { break-after: avoid; }
+  li, p { orphans: 3; widows: 3; }
+}
+pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f3f6fb; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; font-size: .9rem; line-height: 1.5; color: #172c4d; }
+pre code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.nav-link { display: inline-flex; align-items: center; border-radius: 9px; padding: 11px 16px; background: #e8f2ff; color: #1249bd; font-weight: 700; text-decoration: none; }
+.nav-link:hover { background: #d8e8ff; }
+
+.results-overview {
+  display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px;
+  margin: 0 0 22px; padding: 20px; background: #fff;
+  border: 1px solid var(--line); border-radius: 16px;
+  box-shadow: 0 8px 28px rgba(25,45,75,.05);
+}
+.results-overview h2 { margin: 0 0 8px; padding: 0; border: 0; font-size: 1.2rem; }
+.results-overview p { margin: 6px 0; color: var(--muted); }
+.results-stats { display: flex; gap: 12px; flex-wrap: wrap; margin: 12px 0; }
+.results-stat { min-width: 120px; padding: 12px 14px; background: #eef4ff; border-radius: 11px; }
+.results-stat strong { display: block; color: #1249bd; font-size: 1.55rem; line-height: 1.2; }
+.results-stat span { color: var(--muted); font-size: .84rem; }
+.results-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+.results-actions a { display: inline-flex; align-items: center; border-radius: 9px; padding: 9px 13px; background: #e8f2ff; color: #1249bd; font-weight: 700; text-decoration: none; }
+.results-actions a.primary { background: var(--blue); color: white; }
+.results-actions a:hover { filter: brightness(.97); }
+.results-note { align-self: center; padding: 14px 16px; border-left: 4px solid #d97706; background: #fff8e8; border-radius: 9px; color: #684b16; font-size: .92rem; }
+@media (max-width: 720px) { .results-overview { grid-template-columns: 1fr; } }
+
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="eyebrow">AI-assisted research prompt · Systematic literature review</div>
+    <h1>Chemical and Biological Data Acquisition, Curation, Quality, and Open Science for QSAR Research</h1>
+    <p>A doctoral-level systematic literature review prompt covering data acquisition, integration, curation, quality assessment, FAIR principles, Open Science and reproducibility.</p>
+  </div>
+</header>
+<main>
+  <div class="toolbar">
+    <button onclick="copyPrompt()">Copy complete prompt</button>
+    <button class="secondary" onclick="window.print()">Print / Save as PDF</button>
+    <a class="nav-link" href="results.html">Literature Results &amp; Repository →</a>
+    <span class="status" id="status" aria-live="polite"></span>
+  </div>
+  <div class="intro">
+    <strong>How to use:</strong> Copy the complete prompt and paste it into Perplexity. The primary search period is 2020 onward; older seminal publications remain eligible as foundational references.
+  </div>
+  <section class="results-overview" aria-labelledby="results-overview-title">
+    <div>
+      <h2 id="results-overview-title">Current literature review workspace</h2>
+      <p>The preliminary bibliographic corpus has been consolidated from the nine RQ-specific CSV files. Records remain traceable to their source files and research-question assignments.</p>
+      <div class="results-stats">
+        <div class="results-stat"><strong>384</strong><span>Source records received</span></div>
+        <div class="results-stat"><strong>311</strong><span>Records in consolidated corpus</span></div>
+        <div class="results-stat"><strong>9</strong><span>Research questions covered</span></div>
+      </div>
+      <div class="results-actions">
+        <a class="primary" href="results.html">Open literature results →</a>
+        <a href="corpus_bibliografico_unificado.csv" download>Download unified corpus</a>
+        <a href="referencias_por_RQ.csv" download>Download RQ source records</a>
+      </div>
+    </div>
+    <div class="results-note">
+      <strong>Preliminary corpus — not the final included-study set.</strong><br>
+      Bibliographic verification, full-text assessment and eligibility screening are still pending. Counts must be updated as these stages are completed; they should not yet be reported as final PRISMA results.
+    </div>
+  </section>
+  <article class="document" id="prompt-content">
+    <h1>SYSTEMATIC LITERATURE REVIEW</h1>
+<h2>Chemical and Biological Data Acquisition, Curation, Quality, and Open Science for QSAR Research</h2>
+<h3>1. Researcher Profile and Role</h3>
+<p>Act as a senior academic researcher with extensive expertise in:</p>
+<ul>
+<li>Cheminformatics and computational chemistry;</li>
+<li>Quantitative Structure–Activity Relationship (QSAR) modeling;</li>
+<li>Machine Learning and Artificial Intelligence applied to molecular sciences;</li>
+<li>Chemical and biological databases;</li>
+<li>Scientific data engineering and dataset construction;</li>
+<li>Data acquisition, integration and curation;</li>
+<li>Data quality assessment and data provenance;</li>
+<li>Research data management and Open Science;</li>
+<li>FAIR principles and computational reproducibility;</li>
+<li>Systematic Literature Reviews (SLR).</li>
+</ul>
+<p>Adopt the methodological rigor expected from a doctoral-level research project and a high-quality scientific publication in journals such as Journal of Cheminformatics, Journal of Chemical Information and Modeling, Scientific Data, Briefings in Bioinformatics and other relevant scientific publications.</p>
+<p>Your task is to conduct a rigorous Systematic Literature Review (SLR), identifying, analyzing and synthesizing REAL scientific publications, academic theses and dissertations, books, book chapters, conference proceedings and relevant technical and institutional publications.</p>
+<p>Do not produce a generic overview. The objective is to identify established methods, methodological practices, scientific contributions, limitations and knowledge gaps.</p>
+<h3>2. Research Topic</h3>
+<p><strong>Chemical and Biological Data Acquisition, Curation, Quality, and Open Science for QSAR Research.</strong></p>
+<p>The investigation should examine the complete data lifecycle involved in the development of chemical and biological datasets for QSAR and related Machine Learning applications.</p>
+<p>The review must cover the acquisition, extraction, integration, transformation, standardization, curation, validation, quality assessment, documentation, management, preservation and dissemination of chemical and biological data.</p>
+<p>Consider dataset construction as an independent scientific and methodological contribution, rather than merely a preliminary step in model development.</p>
+<p>Importantly, the literature search must not be restricted to publications explicitly mentioning QSAR.</p>
+<p>Include relevant contributions from cheminformatics, computational chemistry, bioinformatics, scientific data engineering, chemical databases, biological activity repositories, data quality research, data management and Open Science.</p>
+<p>The relevance of each publication must be evaluated according to its contribution to the research questions.</p>
+<h3>3. Main Research Question</h3>
+<p>How does the scientific literature address the acquisition, integration, curation, quality assessment, construction, documentation, reproducibility and open dissemination of chemical and biological datasets intended for QSAR and related molecular modeling applications?</p>
+<h3>4. Secondary Research Questions</h3>
+<p>Investigate the following research questions independently and collectively.</p>
+<p><strong>RQ1 — Chemical and Biological Data Acquisition</strong></p>
+<p>Which databases, repositories, APIs, experimental sources and computational resources are used to acquire chemical structures and biological activity data for QSAR datasets?</p>
+<p><strong>RQ2 — Data Integration and Interoperability</strong></p>
+<p>Which methodologies and technologies are used to integrate heterogeneous chemical and biological data sources, resolve inconsistencies and establish relationships between compounds, targets, assays and experimental measurements?</p>
+<p><strong>RQ3 — Dataset Construction and Data Curation</strong></p>
+<p>Which methodologies, procedures and computational workflows are used to transform, standardize, clean, organize and prepare chemical and biological data for QSAR applications?</p>
+<p><strong>RQ4 — Data Quality Assessment</strong></p>
+<p>Which dimensions, metrics, indicators and validation procedures are employed to assess the quality, reliability, consistency and suitability of chemical and biological datasets?</p>
+<p><strong>RQ5 — Biological Activity Data Reliability</strong></p>
+<p>How do researchers handle experimental variability, conflicting measurements, assay heterogeneity, missing information, activity endpoints, censored values and uncertainty in biological activity data?</p>
+<p><strong>RQ6 — Data Provenance and Traceability</strong></p>
+<p>How are data sources, acquisition procedures, transformation histories, processing decisions, experimental conditions and dataset versions documented and tracked?</p>
+<p><strong>RQ7 — Open Science and FAIR Principles</strong></p>
+<p>To what extent do chemical and biological dataset development practices incorporate FAIR principles, open data, open-source software, transparent methodologies and scientific transparency?</p>
+<p><strong>RQ8 — Reproducibility and Reuse</strong></p>
+<p>How are datasets, metadata, source code, computational environments, acquisition procedures, APIs and processing pipelines made available for independent reproduction and reuse?</p>
+<p><strong>RQ9 — Research Gaps and Methodological Opportunities</strong></p>
+<p>What methodological limitations, unresolved challenges and opportunities for future research can be identified across the chemical and biological data lifecycle for QSAR applications?</p>
+<h3>5. Scope of the Investigation</h3>
+<p>The literature search must cover the following interconnected research areas.</p>
+<h4>5.1. Chemical and Biological Data Sources and Acquisition</h4>
+<p>Investigate:</p>
+<ul>
+<li>Public chemical databases;</li>
+<li>Biological activity databases;</li>
+<li>Molecular structure repositories;</li>
+<li>Experimental assay repositories;</li>
+<li>Target and protein databases;</li>
+<li>Bioactivity data repositories;</li>
+<li>Data acquisition through APIs;</li>
+<li>Automated data extraction;</li>
+<li>Programmatic database access;</li>
+<li>Web services and data integration interfaces;</li>
+<li>Data extraction and retrieval strategies;</li>
+<li>Database coverage and limitations;</li>
+<li>Data source reliability;</li>
+<li>Data provenance;</li>
+<li>Database versioning and update frequency;</li>
+<li>Differences between experimental and computationally predicted data.</li>
+</ul>
+<p>Consider, without restricting the search to these resources:</p>
+<ul>
+<li>ChEMBL;</li>
+<li>PubChem;</li>
+<li>PubChem BioAssay;</li>
+<li>BindingDB;</li>
+<li>DrugBank;</li>
+<li>ZINC;</li>
+<li>Protein Data Bank (PDB);</li>
+<li>UniProt;</li>
+<li>Open Targets;</li>
+<li>IUPHAR/BPS Guide to Pharmacology;</li>
+<li>Other relevant chemical and biological databases.</li>
+</ul>
+<p>Investigate the characteristics, coverage, organization, accessibility and limitations of these resources.</p>
+<p>Give particular attention to the use of APIs, programmatic acquisition, query formulation, filtering criteria, data retrieval and reproducibility of acquisition procedures.</p>
+<h4>5.2. Data Integration and Interoperability</h4>
+<p>Investigate:</p>
+<ul>
+<li>Integration of heterogeneous chemical databases;</li>
+<li>Integration of chemical and biological information;</li>
+<li>Compound identification and entity resolution;</li>
+<li>Target identification and harmonization;</li>
+<li>Assay identification;</li>
+<li>Data schema and metadata harmonization;</li>
+<li>Chemical identifiers and cross-references;</li>
+<li>Data mapping and transformation;</li>
+<li>Database interoperability;</li>
+<li>Semantic interoperability;</li>
+<li>Ontologies and controlled vocabularies;</li>
+<li>Data integration challenges;</li>
+<li>Conflicting records across different databases;</li>
+<li>Duplicate identification across data sources;</li>
+<li>Data lineage and provenance.</li>
+</ul>
+<p>Consider the role of:</p>
+<ul>
+<li>SMILES;</li>
+<li>Canonical SMILES;</li>
+<li>InChI;</li>
+<li>InChIKey;</li>
+<li>PubChem Compound IDs;</li>
+<li>ChEMBL IDs;</li>
+<li>UniProt accessions;</li>
+<li>Protein target identifiers;</li>
+<li>Assay identifiers;</li>
+<li>Chemical and biological ontologies.</li>
+</ul>
+<p>Investigate how these identifiers contribute to reliable data integration and traceability.</p>
+<h4>5.3. Chemical Data Standardization and Curation</h4>
+<p>Investigate:</p>
+<ul>
+<li>Molecular structure validation;</li>
+<li>SMILES validation;</li>
+<li>Canonicalization;</li>
+<li>Salt stripping;</li>
+<li>Removal of counterions;</li>
+<li>Tautomer normalization;</li>
+<li>Protonation state standardization;</li>
+<li>Stereochemistry;</li>
+<li>Aromaticity;</li>
+<li>Molecular identity resolution;</li>
+<li>Duplicate detection;</li>
+<li>Chemical representation consistency;</li>
+<li>Molecular structure normalization;</li>
+<li>Invalid molecular structures;</li>
+<li>Chemical structure standardization workflows.</li>
+</ul>
+<p>Consider established cheminformatics tools and methodologies, including RDKit, Open Babel, MolVS and other relevant solutions.</p>
+<h4>5.4. Biological Activity Data Curation</h4>
+<p>Investigate:</p>
+<ul>
+<li>IC50, EC50, Ki, Kd and related endpoints;</li>
+<li>Activity units and unit conversions;</li>
+<li>Experimental assay conditions;</li>
+<li>Assay confidence and reliability;</li>
+<li>Target identification;</li>
+<li>Biological endpoint consistency;</li>
+<li>pIC50 and other logarithmic transformations;</li>
+<li>Handling of censored measurements;</li>
+<li>Conflicting measurements;</li>
+<li>Multiple measurements for the same compound;</li>
+<li>Activity classification and threshold selection;</li>
+<li>Experimental uncertainty and variability;</li>
+<li>Assay heterogeneity;</li>
+<li>Data aggregation and measurement selection.</li>
+</ul>
+<p>Examine how researchers determine whether different measurements can legitimately be combined into a single dataset.</p>
+<p>Investigate the risks of combining records from different experimental systems, laboratories, assay protocols, biological targets and measurement conditions.</p>
+<h4>5.5. Molecular Descriptors and Feature Generation</h4>
+<p>Investigate:</p>
+<ul>
+<li>1D, 2D and 3D molecular descriptors;</li>
+<li>Molecular fingerprints;</li>
+<li>Physicochemical descriptors;</li>
+<li>Topological descriptors;</li>
+<li>Structural descriptors;</li>
+<li>ADME descriptors;</li>
+<li>Toxicity descriptors;</li>
+<li>Feature generation and reproducibility;</li>
+<li>Descriptor calculation errors;</li>
+<li>Missing or invalid descriptor values;</li>
+<li>Descriptor redundancy and correlation;</li>
+<li>Feature selection and dimensionality reduction;</li>
+<li>Molecular representation consistency.</li>
+</ul>
+<p>Consider RDKit, PaDEL, Mordred, CDK and other relevant tools.</p>
+<h4>5.6. Data Quality Assessment</h4>
+<p>This is a central component of the review.</p>
+<p>Investigate data quality dimensions, including:</p>
+<ul>
+<li>Accuracy;</li>
+<li>Completeness;</li>
+<li>Consistency;</li>
+<li>Validity;</li>
+<li>Uniqueness;</li>
+<li>Timeliness, where applicable;</li>
+<li>Reliability;</li>
+<li>Relevance;</li>
+<li>Traceability;</li>
+<li>Reproducibility.</li>
+</ul>
+<p>Identify whether these dimensions are explicitly defined, quantitatively measured or only discussed qualitatively.</p>
+<p>Investigate specific quality assessment techniques, metrics, validation rules, automated tests and quality control procedures.</p>
+<p>Distinguish between:</p>
+<ol>
+<li>Quality of chemical structures;</li>
+<li>Quality of experimental biological activity data;</li>
+<li>Quality of source databases;</li>
+<li>Quality of data integration;</li>
+<li>Quality of molecular descriptors;</li>
+<li>Quality of the integrated dataset;</li>
+<li>Quality and suitability of data for QSAR modeling.</li>
+</ol>
+<p>Do not assume that a dataset with a large number of molecules is necessarily a high-quality dataset.</p>
+<p>Investigate whether the literature presents explicit data quality frameworks or predominantly relies on informal and study-specific validation procedures.</p>
+<h4>5.7. Dataset Preparation and Machine Learning Readiness</h4>
+<p>Investigate:</p>
+<ul>
+<li>Missing value detection and treatment;</li>
+<li>Duplicate removal;</li>
+<li>Outlier detection;</li>
+<li>Label consistency;</li>
+<li>Class imbalance;</li>
+<li>Data leakage;</li>
+<li>Training, validation and test set construction;</li>
+<li>Scaffold-based splitting;</li>
+<li>Temporal splitting;</li>
+<li>Applicability domain;</li>
+<li>Dataset representativeness;</li>
+<li>Chemical space coverage;</li>
+<li>Bias and limitations of available molecular data;</li>
+<li>Dataset suitability for supervised learning.</li>
+</ul>
+<p>Distinguish data quality procedures from model validation procedures.</p>
+<h4>5.8. Data Provenance, Documentation and Management</h4>
+<p>Investigate:</p>
+<ul>
+<li>Data lineage;</li>
+<li>Acquisition records;</li>
+<li>Database versioning;</li>
+<li>Data transformation logs;</li>
+<li>Processing metadata;</li>
+<li>Dataset version control;</li>
+<li>Data dictionaries;</li>
+<li>Data documentation;</li>
+<li>Reproducible acquisition scripts;</li>
+<li>Workflow documentation;</li>
+<li>Data management plans;</li>
+<li>Research data management practices;</li>
+<li>Long-term data preservation.</li>
+</ul>
+<p>Determine how researchers document the origin and transformation history of individual records and complete datasets.</p>
+<h4>5.9. Open Science and FAIR Principles</h4>
+<p>Investigate:</p>
+<ul>
+<li>Findability;</li>
+<li>Accessibility;</li>
+<li>Interoperability;</li>
+<li>Reusability;</li>
+<li>Open data;</li>
+<li>Open-source software;</li>
+<li>Open computational workflows;</li>
+<li>Persistent identifiers;</li>
+<li>DOI assignment;</li>
+<li>Metadata standards;</li>
+<li>Data repositories;</li>
+<li>Version control;</li>
+<li>Dataset documentation;</li>
+<li>Licensing;</li>
+<li>Reproducible computational environments;</li>
+<li>Long-term data preservation;</li>
+<li>Transparent research workflows.</li>
+</ul>
+<p>Examine whether researchers publish complete datasets, partial datasets, raw data, processed data, metadata, scripts, pipelines and computational configurations.</p>
+<p>Consider repositories such as Zenodo, Figshare, Dryad, institutional repositories, GitHub and GitLab.</p>
+<p>Evaluate whether the availability of a GitHub repository alone is sufficient to ensure reproducibility and long-term accessibility.</p>
+<h3>6. Literature Search Strategy</h3>
+<p>Conduct a comprehensive and multidisciplinary literature search.</p>
+<p>The search must not be restricted to peer-reviewed journal articles or publications explicitly mentioning QSAR.</p>
+<p>Include academic, scientific, methodological, technical and institutional publications that contribute to understanding chemical and biological data acquisition, management, curation, quality and dissemination.</p>
+<h4>6.1. Scientific Journal Articles</h4>
+<p>Include:</p>
+<ul>
+<li>Original research articles;</li>
+<li>Systematic literature reviews;</li>
+<li>Scoping reviews;</li>
+<li>Methodological articles;</li>
+<li>Review articles;</li>
+<li>Technical and application-oriented research articles.</li>
+</ul>
+<h4>6.2. Academic Theses and Dissertations</h4>
+<p>Include:</p>
+<ul>
+<li>Doctoral dissertations (PhD theses);</li>
+<li>Master&#x27;s dissertations;</li>
+<li>Other postgraduate academic research documents.</li>
+</ul>
+<p>Prioritize theses from recognized universities and research institutions, including institutional repositories and national thesis databases.</p>
+<h4>6.3. Scientific Books and Book Chapters</h4>
+<p>Include:</p>
+<ul>
+<li>Academic books;</li>
+<li>Scientific and technical books;</li>
+<li>Edited research volumes;</li>
+<li>Book chapters;</li>
+<li>Handbooks and methodological reference works;</li>
+<li>Specialized publications in cheminformatics, computational chemistry, QSAR, chemical data management, data engineering, data quality and Open Science.</li>
+</ul>
+<p>Prioritize recognized academic publishers and established scientific publishing houses.</p>
+<h4>6.4. Conference Proceedings and Scientific Events</h4>
+<p>Include:</p>
+<ul>
+<li>Full conference papers;</li>
+<li>Peer-reviewed conference proceedings;</li>
+<li>International scientific conference publications;</li>
+<li>Workshop proceedings;</li>
+<li>Symposium proceedings;</li>
+<li>Scientific and technical meeting publications.</li>
+</ul>
+<p>Consider relevant conferences in cheminformatics, bioinformatics, computational chemistry, artificial intelligence, data science and scientific research infrastructure.</p>
+<h4>6.5. Technical and Institutional Publications</h4>
+<p>Include:</p>
+<ul>
+<li>Technical reports;</li>
+<li>Research institution reports;</li>
+<li>Scientific guidelines;</li>
+<li>Methodological recommendations;</li>
+<li>Standards and specifications;</li>
+<li>Governmental and international organization publications;</li>
+<li>Research infrastructure documentation.</li>
+</ul>
+<p>Consider publications from recognized organizations such as OECD, NIH, EMBL-EBI, ELIXIR, European Commission and other relevant scientific institutions.</p>
+<p>Clearly distinguish these documents from peer-reviewed academic research.</p>
+<h4>6.6. Search Databases and Repositories</h4>
+<p>Search across the following sources, where available.</p>
+<p><strong>Scientific bibliographic databases</strong></p>
+<ul>
+<li>Web of Science;</li>
+<li>Scopus;</li>
+<li>PubMed;</li>
+<li>IEEE Xplore;</li>
+<li>ACM Digital Library;</li>
+<li>ScienceDirect;</li>
+<li>SpringerLink;</li>
+<li>Wiley Online Library;</li>
+<li>ACS Publications;</li>
+<li>RSC Publishing.</li>
+</ul>
+<p><strong>Academic search engines and scholarly indexes</strong></p>
+<ul>
+<li>Google Scholar;</li>
+<li>OpenAlex;</li>
+<li>Crossref;</li>
+<li>Semantic Scholar.</li>
+</ul>
+<p><strong>Theses and dissertations</strong></p>
+<ul>
+<li>ProQuest Dissertations &amp; Theses;</li>
+<li>Open Access Theses and Dissertations (OATD);</li>
+<li>Networked Digital Library of Theses and Dissertations (NDLTD);</li>
+<li>Brazilian CAPES Theses and Dissertations Catalog;</li>
+<li>Brazilian Digital Library of Theses and Dissertations (BDTD);</li>
+<li>Institutional university repositories.</li>
+</ul>
+<p><strong>Books and book chapters</strong></p>
+<ul>
+<li>Google Books;</li>
+<li>WorldCat;</li>
+<li>SpringerLink Books;</li>
+<li>ScienceDirect Books;</li>
+<li>Wiley Online Library;</li>
+<li>CRC Press;</li>
+<li>Academic and university publisher catalogs.</li>
+</ul>
+<p><strong>Conference proceedings</strong></p>
+<ul>
+<li>IEEE Xplore;</li>
+<li>ACM Digital Library;</li>
+<li>Springer Lecture Notes series;</li>
+<li>Proceedings published by scientific societies and recognized academic publishers.</li>
+</ul>
+<p><strong>Institutional and technical publications</strong></p>
+<ul>
+<li>OECD iLibrary;</li>
+<li>European Commission publications;</li>
+<li>NIH and NCBI resources;</li>
+<li>EMBL-EBI publications;</li>
+<li>ELIXIR publications;</li>
+<li>Other recognized institutional repositories.</li>
+</ul>
+<p>Do not claim to have directly searched a database if the available search tools did not provide access to it.</p>
+<p><strong>Additional publisher platform: Nature Portfolio</strong></p>
+<p>Search relevant journals published by Nature Portfolio as a targeted publisher-level search, while also searching multidisciplinary and subject-specific bibliographic databases. Include, where relevant:</p>
+<ul>
+<li>Nature Chemical Biology — chemical biology, molecular interactions, biological activity and drug discovery;</li>
+<li>Nature Methods — computational methods, analytical workflows, data processing and reproducibility;</li>
+<li>Nature Machine Intelligence — machine learning methods, data quality, model reliability and AI applications;</li>
+<li>Scientific Data — dataset descriptions, data generation, documentation, availability and reuse;</li>
+<li>Nature Communications — interdisciplinary research in chemistry, biology, bioinformatics, computational science and AI.</li>
+</ul>
+<p>These journals are examples of potentially relevant sources, not an exclusive or exhaustive list. Search and include individual publications only when their content contributes to one or more research questions. Do not use publisher prestige or journal identity as an inclusion criterion. Do not assume that all relevant Nature Portfolio content is indexed or accessible through every search platform.</p>
+<p>Record publisher-site searches separately, including the journal or platform searched, search date, query, filters, number of results where available, access limitations and screening decisions. Avoid double-counting records already retrieved through bibliographic databases.</p>
+<h4>6.7. Search Terms and Keywords</h4>
+<p>Combine the following keywords using Boolean operators and adapt the syntax to each database.</p>
+<p><strong>Chemical and biological data acquisition</strong></p>
+<ul>
+<li>chemical data acquisition;</li>
+<li>biological data acquisition;</li>
+<li>bioactivity data retrieval;</li>
+<li>chemical database integration;</li>
+<li>bioactivity database;</li>
+<li>chemical data extraction;</li>
+<li>API-based data acquisition;</li>
+<li>chemical data sources;</li>
+<li>experimental activity data;</li>
+<li>compound database;</li>
+<li>target database.</li>
+</ul>
+<p><strong>QSAR and molecular modeling</strong></p>
+<ul>
+<li>Quantitative Structure-Activity Relationship;</li>
+<li>QSAR;</li>
+<li>QSPR;</li>
+<li>cheminformatics;</li>
+<li>molecular machine learning;</li>
+<li>computational toxicology.</li>
+</ul>
+<p><strong>Dataset construction</strong></p>
+<ul>
+<li>dataset construction;</li>
+<li>dataset development;</li>
+<li>dataset generation;</li>
+<li>chemical dataset;</li>
+<li>bioactivity dataset;</li>
+<li>molecular dataset;</li>
+<li>data integration;</li>
+<li>data curation.</li>
+</ul>
+<p><strong>Data quality</strong></p>
+<ul>
+<li>data quality;</li>
+<li>data validation;</li>
+<li>data integrity;</li>
+<li>data reliability;</li>
+<li>data consistency;</li>
+<li>data cleaning;</li>
+<li>data standardization;</li>
+<li>data provenance;</li>
+<li>data uncertainty;</li>
+<li>experimental variability.</li>
+</ul>
+<p><strong>Open Science</strong></p>
+<ul>
+<li>Open Science;</li>
+<li>FAIR principles;</li>
+<li>FAIR data;</li>
+<li>open data;</li>
+<li>data sharing;</li>
+<li>data interoperability;</li>
+<li>computational reproducibility;</li>
+<li>scientific reproducibility;</li>
+<li>research data management.</li>
+</ul>
+<h4>6.8. Research Question–Driven Search Strategy</h4>
+<p>Develop the search strategy directly from the nine secondary Research Questions (RQ1–RQ9). The research questions must guide the selection of concepts, synonyms, related terminology and Boolean combinations.</p>
+<p>Conduct three complementary search streams and document their results separately:</p>
+<ul>
+<li><strong>QSAR-oriented searches:</strong> retain QSAR, QSPR and related molecular modeling terminology as a central search component.</li>
+<li><strong>RQ-oriented searches:</strong> search each research question independently, without requiring QSAR terminology, to retrieve relevant methodological contributions from adjacent fields.</li>
+<li><strong>Citation-based searches:</strong> expand the corpus through backward and forward citation searching of relevant records.</li>
+</ul>
+<p>For each RQ below, execute both the QSAR-oriented and topic-oriented expressions. The expressions are starting strategies and must be adapted to the syntax, fields and capabilities of each database or repository.</p>
+<p><strong>RQ1 — Chemical and Biological Data Acquisition</strong></p>
+<p>QSAR-oriented:</p>
+<pre><code>(QSAR OR QSPR OR "quantitative structure-activity relationship") AND ("data acquisition" OR "data retrieval" OR "chemical database" OR "bioactivity database" OR API)</code></pre>
+<p>Topic-oriented:</p>
+<pre><code>("chemical database" OR "bioactivity database" OR "molecular repository" OR "biological database" OR "assay database") AND (acquisition OR retrieval OR extraction OR API OR "web service" OR "data access")</code></pre>
+<p><strong>RQ2 — Data Integration and Interoperability</strong></p>
+<p>QSAR-oriented:</p>
+<pre><code>(QSAR OR QSPR OR cheminformatics) AND ("data integration" OR interoperability OR harmonization OR "entity resolution" OR ontology)</code></pre>
+<p>Topic-oriented:</p>
+<pre><code>("chemical data" OR "bioactivity data" OR "biological data") AND (integration OR interoperability OR harmonization OR "entity resolution" OR mapping OR ontology OR "semantic integration")</code></pre>
+<p><strong>RQ3 — Dataset Construction and Data Curation</strong></p>
+<p>QSAR-oriented:</p>
+<pre><code>(QSAR OR QSPR OR "molecular machine learning") AND ("dataset construction" OR "dataset curation" OR "data curation" OR standardization OR normalization OR deduplication)</code></pre>
+<p>Topic-oriented:</p>
+<pre><code>("chemical dataset" OR "bioactivity dataset" OR "molecular dataset" OR "chemical structures") AND (curation OR standardization OR normalization OR cleaning OR validation OR deduplication OR workflow)</code></pre>
+<p><strong>RQ4 — Data Quality Assessment</strong></p>
+<p>QSAR-oriented:</p>
+<pre><code>(QSAR OR QSPR OR cheminformatics) AND ("data quality" OR "quality assessment" OR validation OR reliability OR consistency OR completeness)</code></pre>
+<p>Topic-oriented:</p>
+<pre><code>("chemical data" OR "biological data" OR "bioactivity data" OR "scientific datasets") AND ("data quality" OR "quality dimensions" OR metrics OR indicators OR validation OR reliability OR consistency OR completeness)</code></pre>
+<p><strong>RQ5 — Biological Activity Data Reliability</strong></p>
+<p>QSAR-oriented:</p>
+<pre><code>(QSAR OR "structure-activity relationship" OR cheminformatics) AND (bioactivity OR "biological activity" OR assay) AND (variability OR uncertainty OR reproducibility OR "conflicting measurements" OR endpoint)</code></pre>
+<p>Topic-oriented:</p>
+<pre><code>(bioactivity OR "biological activity data" OR "assay data" OR "experimental measurements") AND (IC50 OR EC50 OR Ki OR Kd OR endpoint OR censored OR uncertainty OR variability OR "assay heterogeneity" OR reproducibility)</code></pre>
+<p><strong>RQ6 — Data Provenance and Traceability</strong></p>
+<p>QSAR-oriented:</p>
+<pre><code>(QSAR OR cheminformatics OR "molecular dataset") AND (provenance OR traceability OR lineage OR metadata OR versioning OR "data history")</code></pre>
+<p>Topic-oriented:</p>
+<pre><code>("chemical data" OR "biological data" OR dataset OR "research data") AND (provenance OR traceability OR lineage OR metadata OR versioning OR "audit trail" OR "transformation history")</code></pre>
+<p><strong>RQ7 — Open Science and FAIR Principles</strong></p>
+<p>QSAR-oriented:</p>
+<pre><code>(QSAR OR QSPR OR cheminformatics OR "molecular machine learning") AND (FAIR OR "open data" OR "open science" OR "data sharing" OR "open source")</code></pre>
+<p>Topic-oriented:</p>
+<pre><code>("chemical data" OR "bioactivity data" OR "research data" OR dataset) AND (FAIR OR "findable accessible interoperable reusable" OR "open science" OR "open data" OR licensing OR "data sharing")</code></pre>
+<p><strong>RQ8 — Reproducibility and Reuse</strong></p>
+<p>QSAR-oriented:</p>
+<pre><code>(QSAR OR QSPR OR cheminformatics OR "molecular machine learning") AND (reproducibility OR reproducible OR reuse OR "workflow sharing" OR "code availability" OR "dataset reuse")</code></pre>
+<p>Topic-oriented:</p>
+<pre><code>("chemical dataset" OR "bioactivity dataset" OR "scientific dataset" OR "research data") AND (reproducibility OR reproducible OR reuse OR "computational environment" OR pipeline OR "source code" OR metadata)</code></pre>
+<p><strong>RQ9 — Research Gaps and Methodological Opportunities</strong></p>
+<p>QSAR-oriented:</p>
+<pre><code>(QSAR OR QSPR OR cheminformatics) AND (limitations OR challenges OR gaps OR opportunities OR "future directions") AND (data OR dataset OR curation OR quality)</code></pre>
+<p>Topic-oriented:</p>
+<pre><code>("chemical data" OR "biological data" OR "bioactivity data" OR "molecular dataset") AND (challenges OR limitations OR gaps OR barriers OR opportunities OR "future research" OR "research agenda")</code></pre>
+<p><strong>Cross-cutting QSAR search</strong></p>
+<pre><code>(QSAR OR QSPR OR "quantitative structure-activity relationship" OR "molecular machine learning") AND ("chemical data" OR "biological data" OR dataset OR curation OR standardization OR "data quality" OR provenance OR reproducibility OR FAIR)</code></pre>
+<p>Do not require every concept in an RQ to appear in the same record. Use alternative synonym combinations and, where supported, search titles, abstracts and keywords separately. Avoid overly restrictive Boolean expressions that suppress relevant records.</p>
+<p><strong>Iterative search expansion:</strong> inspect terminology, keywords, indexing terms and cited concepts in relevant publications. Add newly identified synonyms and technical terms to the corresponding RQ search family, record each revised expression and rerun it where appropriate. Keep the initial and expanded searches distinguishable in the search log.</p>
+<p><strong>Document-type adaptation:</strong> adapt queries and discovery routes to retrieve journal articles, reviews, doctoral theses, master's dissertations, academic books, book chapters, conference papers/proceedings and technical or institutional reports. Do not assume that one query or database indexes all document categories equally.</p>
+<p><strong>Search coverage:</strong> execute the QSAR-oriented and RQ-oriented streams across the relevant sources where available. Do not use QSAR as a mandatory term in the topic-oriented stream. Do not treat the illustrative expressions as proof that a database was searched; record only searches actually executed.</p>
+<p>Consolidate results only after preserving the source query, RQ mapping and search-stream identity for each record. Deduplicate across databases, queries, document versions and search streams, while retaining all relevant search-origin links for traceability.</p>
+<h4>6.9. Citation-Based Search</h4>
+<p>Use backward and forward citation searching:</p>
+<ul>
+<li>Backward snowballing: examine the reference lists of selected publications.</li>
+<li>Forward snowballing: identify subsequent publications that cite selected studies.</li>
+</ul>
+<p>Use this process to identify relevant publications not retrieved through the initial search expressions, including theses, books, book chapters and conference proceedings.</p>
+<p>Document the procedure and avoid adding duplicate records.</p>
+<h4>6.10. Search Completeness and Transparency</h4>
+<p>For each search source, record:</p>
+<ul>
+<li>Database or repository name;</li>
+<li>Document categories covered;</li>
+<li>Search expression;</li>
+<li>Search date;</li>
+<li>Search filters;</li>
+<li>Number of retrieved records, when available;</li>
+<li>Relevant limitations;</li>
+<li>Whether full-text access was available.</li>
+</ul>
+<p>Do not assume that a document is peer-reviewed simply because it appears in an academic repository or search engine.</p>
+<h3>7. Publication Period and Temporal Scope</h3>
+<p>The primary literature search must prioritize publications published from <strong>January 1, 2020, onward</strong>, covering the period from 2020 to the actual date on which the search is conducted.</p>
+<p>Apply this temporal criterion to all document categories:</p>
+<ul>
+<li>Scientific journal articles;</li>
+<li>Systematic and scoping reviews;</li>
+<li>Doctoral dissertations;</li>
+<li>Master&#x27;s dissertations;</li>
+<li>Academic books;</li>
+<li>Book chapters;</li>
+<li>Conference papers and proceedings;</li>
+<li>Technical and institutional publications.</li>
+</ul>
+<p>The primary objective is to identify the most recent scientific developments, methodologies, technologies, standards and research practices related to chemical and biological data acquisition, integration, curation, quality assessment, dataset construction and Open Science for QSAR research.</p>
+<h4>7.1. Historical and Foundational Publications</h4>
+<p>Do not automatically exclude publications published before 2020.</p>
+<p>Include older publications when they represent:</p>
+<ul>
+<li>Seminal contributions to QSAR methodology;</li>
+<li>Foundational work on chemical and biological databases;</li>
+<li>Original descriptions of relevant data acquisition systems and repositories;</li>
+<li>Fundamental methodologies for chemical structure standardization and curation;</li>
+<li>Established data quality frameworks;</li>
+<li>Foundational FAIR principles and Open Science methodologies;</li>
+<li>Important standards, guidelines and recommendations;</li>
+<li>Essential methodological contributions that remain relevant to contemporary research.</li>
+</ul>
+<p>Clearly distinguish between:</p>
+<ol>
+<li>Recent literature (2020 onward);</li>
+<li>Foundational and historical literature (before 2020).</li>
+</ol>
+<h4>7.2. Temporal Analysis</h4>
+<p>Identify changes and developments in research practices over time.</p>
+<p>Analyze how methodologies for chemical and biological data acquisition, integration, dataset construction, quality assessment and Open Science have evolved since 2020.</p>
+<p>When reporting search results, explicitly indicate the publication period and the number of documents identified in each temporal category.</p>
+<p>Do not invent publication dates or include documents outside the defined period without explicitly identifying them as foundational references.</p>
+<p>Record the actual search execution date. Do not assume that the current year is the final publication year covered if the search is conducted earlier.</p>
+<h3>8. Inclusion Criteria</h3>
+<p>Include publications that satisfy at least one of the following conditions:</p>
+<ol>
+<li>Present methods for acquiring chemical or biological data.</li>
+<li>Investigate chemical or biological database structures, coverage or accessibility.</li>
+<li>Present methodologies for integrating heterogeneous chemical and biological data sources.</li>
+<li>Present methods for constructing chemical or biological datasets used in QSAR or related molecular modeling.</li>
+<li>Investigate chemical data curation, standardization or validation.</li>
+<li>Propose or evaluate methodologies for assessing the quality of chemical or biological data.</li>
+<li>Discuss the reliability, consistency or uncertainty of experimental bioactivity data.</li>
+<li>Investigate data provenance and traceability in cheminformatics.</li>
+<li>Present open chemical datasets, repositories or reusable computational workflows.</li>
+<li>Discuss FAIR principles, Open Science or reproducibility in computational chemistry and QSAR.</li>
+<li>Present methodological frameworks relevant to the construction and evaluation of molecular datasets.</li>
+<li>Provide doctoral or master&#x27;s research contributions that are directly relevant to the research questions.</li>
+<li>Present foundational conceptual or methodological contributions in books and book chapters.</li>
+<li>Present relevant methods or scientific results in peer-reviewed conference proceedings.</li>
+<li>Provide technical standards or institutional guidelines relevant to the research objectives.</li>
+</ol>
+<p>Include foundational publications even when they are older.</p>
+<p>Give particular attention to recent publications, without excluding older seminal contributions.</p>
+<h3>9. Exclusion Criteria</h3>
+<p>Exclude:</p>
+<ul>
+<li>Publications that only apply QSAR algorithms without relevant discussion of data acquisition, integration, dataset construction, data quality or Open Science.</li>
+<li>Studies focused exclusively on model performance without methodological relevance to the data lifecycle.</li>
+<li>Publications without verifiable bibliographic information.</li>
+<li>Predatory or scientifically unreliable publications.</li>
+<li>Documents that cannot be identified or independently verified.</li>
+<li>Duplicate publications, considering different versions of the same work.</li>
+<li>Documents whose full bibliographic identity cannot be established.</li>
+</ul>
+<p>Conference papers may be included as supplementary evidence, but distinguish them from peer-reviewed journal articles.</p>
+<p>Do not classify a publication as a thesis unless its academic nature and institutional origin can be verified.</p>
+<p>Do not exclude a publication solely because it is not available as open access. Record its access status separately.</p>
+<h3>10. Source Authenticity and Bibliographic Verification</h3>
+<p>THIS SECTION IS MANDATORY AND NON-NEGOTIABLE.</p>
+<p>Use exclusively real, verifiable scientific publications, academic theses, books, book chapters, conference proceedings and institutional publications.</p>
+<p>Never fabricate:</p>
+<ul>
+<li>Article titles;</li>
+<li>Authors;</li>
+<li>Journal names;</li>
+<li>Publication years;</li>
+<li>DOI identifiers;</li>
+<li>ISBN identifiers;</li>
+<li>URLs;</li>
+<li>Citation counts;</li>
+<li>University names;</li>
+<li>Thesis titles;</li>
+<li>Book titles;</li>
+<li>Publisher information;</li>
+<li>Conference names;</li>
+<li>Research findings.</li>
+</ul>
+<p>For every selected publication, verify as many of the following elements as possible:</p>
+<ol>
+<li>Full publication title;</li>
+<li>Complete author names;</li>
+<li>Publication year;</li>
+<li>Journal, book, conference or academic institution;</li>
+<li>Volume, issue and page numbers, where applicable;</li>
+<li>DOI, ISBN or other persistent identifier, where applicable;</li>
+<li>PMID, when applicable;</li>
+<li>Official publisher or institutional repository URL;</li>
+<li>Publication type;</li>
+<li>Availability of the full text.</li>
+</ol>
+<p>Prioritize verification through:</p>
+<ul>
+<li>DOI registration and resolution;</li>
+<li>Crossref;</li>
+<li>PubMed;</li>
+<li>Official publisher websites;</li>
+<li>University repositories;</li>
+<li>Institutional thesis databases;</li>
+<li>WorldCat and publisher catalogs;</li>
+<li>OpenAlex;</li>
+<li>Other recognized bibliographic databases.</li>
+</ul>
+<p>A Google Scholar result or a Perplexity-generated citation is not sufficient evidence of publication authenticity.</p>
+<p>If a DOI cannot be verified, do not invent one.</p>
+<p>If a publication is mentioned by another document but cannot be independently located, classify it as an unverified reference and do not include it in the final verified evidence base.</p>
+<p>Never generate a plausible citation to fill a gap.</p>
+<p>Distinguish between bibliographic verification and full-text verification. A verified publication record does not automatically mean that its complete methodology or findings have been examined.</p>
+<h3>11. Document Classification and Evidence Hierarchy</h3>
+<p>For every retrieved document, record its document type and publication characteristics.</p>
+<p>Use the following classifications:</p>
+<ol>
+<li>Peer-reviewed journal article;</li>
+<li>Systematic or scoping review;</li>
+<li>Doctoral dissertation;</li>
+<li>Master&#x27;s dissertation;</li>
+<li>Academic book;</li>
+<li>Book chapter;</li>
+<li>Peer-reviewed conference paper;</li>
+<li>Conference proceeding;</li>
+<li>Technical or institutional report;</li>
+<li>Standard, guideline or recommendation.</li>
+</ol>
+<p>Do not automatically assign greater scientific relevance to a document solely because it is a journal article.</p>
+<p>Evaluate each document according to:</p>
+<ul>
+<li>Methodological contribution;</li>
+<li>Scientific rigor;</li>
+<li>Relevance to the research questions;</li>
+<li>Source reliability;</li>
+<li>Bibliographic verifiability;</li>
+<li>Quality of the presented evidence;</li>
+<li>Availability of supporting material.</li>
+</ul>
+<p>Distinguish publication types in the final synthesis.</p>
+<p>Do not treat books, theses, conference papers, technical reports and peer-reviewed journal articles as equivalent evidence categories.</p>
+<p>Use books and chapters primarily for conceptual and methodological foundations when appropriate. Use primary empirical studies to support claims about implemented procedures and observed results.</p>
+<h3>12. Evidence Extraction Framework</h3>
+<p>For every eligible document, extract the following information.</p>
+<table><tbody>
+<tr><th>Category</th><th>Information to extract</th></tr>
+<tr><td>Identification</td><td>Authors, year, title, DOI/ISBN and publication type</td></tr>
+<tr><td>Research context</td><td>Research objective and scientific domain</td></tr>
+<tr><td>Data sources</td><td>Chemical and biological databases</td></tr>
+<tr><td>Acquisition</td><td>APIs, extraction procedures and query strategies</td></tr>
+<tr><td>Integration</td><td>Data mapping, harmonization and entity resolution</td></tr>
+<tr><td>Dataset</td><td>Name, size, composition and intended application</td></tr>
+<tr><td>Curation</td><td>Standardization, normalization and deduplication</td></tr>
+<tr><td>Biological data</td><td>Endpoints, assay conditions and units</td></tr>
+<tr><td>Descriptors</td><td>Tools, descriptor families and fingerprints</td></tr>
+<tr><td>Quality</td><td>Dimensions, metrics and validation methods</td></tr>
+<tr><td>Missing data</td><td>Detection and treatment procedures</td></tr>
+<tr><td>Reliability</td><td>Experimental uncertainty and conflicting measurements</td></tr>
+<tr><td>Provenance</td><td>Source identification and processing traceability</td></tr>
+<tr><td>Reproducibility</td><td>Code, scripts, software versions and parameters</td></tr>
+<tr><td>Open Science</td><td>Data availability, licenses and repositories</td></tr>
+<tr><td>FAIR</td><td>Evidence for each FAIR principle</td></tr>
+<tr><td>Limitations</td><td>Reported methodological limitations</td></tr>
+<tr><td>Contributions</td><td>Main methodological contributions</td></tr>
+</tbody></table>
+<p>Use explicit classifications:</p>
+<ul>
+<li>Reported;</li>
+<li>Partially reported;</li>
+<li>Not reported;</li>
+<li>Not applicable;</li>
+<li>Not verifiable.</li>
+</ul>
+<p>Do not infer that a procedure was implemented simply because it is common in QSAR research.</p>
+<p>Distinguish between explicitly reported procedures, procedures identified in supplementary material and information not reported.</p>
+<h3>13. Critical Analysis and Evidence Synthesis</h3>
+<p>Do not merely summarize articles individually.</p>
+<p>Conduct a comparative and critical synthesis.</p>
+<p>Identify:</p>
+<ol>
+<li>Common chemical and biological data acquisition methodologies;</li>
+<li>Differences in the coverage and reliability of chemical and biological databases;</li>
+<li>Common data integration and interoperability approaches;</li>
+<li>Common dataset construction methodologies;</li>
+<li>Differences in data acquisition and curation;</li>
+<li>Frequently used quality assessment approaches;</li>
+<li>Data quality dimensions that are poorly addressed;</li>
+<li>Common problems in experimental bioactivity data;</li>
+<li>Limitations of chemical structure standardization;</li>
+<li>Inconsistencies in dataset documentation;</li>
+<li>Reproducibility challenges;</li>
+<li>Barriers to FAIR implementation;</li>
+<li>Opportunities for standardized dataset construction frameworks.</li>
+</ol>
+<p>Investigate whether the literature presents comprehensive and integrated methodologies or predominantly isolated procedures.</p>
+<p>Determine whether data acquisition and quality are treated as explicit research objectives or merely as operational preprocessing activities.</p>
+<p>Identify methodological gaps between chemical data acquisition, data integration, curation, quality assessment, descriptor generation, dataset validation and open dissemination.</p>
+<p>Compare findings across document types and publication periods.</p>
+<p>Identify disagreements, methodological differences and evolving research practices.</p>
+<h3>14. Quality Assessment of Selected Studies</h3>
+<p>Develop a quality assessment framework appropriate to the different types of documents.</p>
+<p>Evaluate, when applicable:</p>
+<ul>
+<li>Clarity of research objectives;</li>
+<li>Transparency of methodology;</li>
+<li>Adequacy of data sources;</li>
+<li>Description of acquisition procedures;</li>
+<li>Description of integration procedures;</li>
+<li>Documentation of dataset construction;</li>
+<li>Documentation of curation procedures;</li>
+<li>Explicitness of quality assessment criteria;</li>
+<li>Reproducibility of computational procedures;</li>
+<li>Availability of supporting data and code;</li>
+<li>Completeness of bibliographic and methodological information.</li>
+</ul>
+<p>Do not apply identical empirical evaluation criteria to all document categories.</p>
+<p>Use separate assessment approaches for:</p>
+<ul>
+<li>Primary research articles;</li>
+<li>Secondary reviews;</li>
+<li>Academic theses and dissertations;</li>
+<li>Books and book chapters;</li>
+<li>Conference proceedings;</li>
+<li>Institutional and technical publications.</li>
+</ul>
+<p>Clearly describe the evaluation criteria and explain how quality assessments influence the interpretation of the evidence.</p>
+<h3>15. Bibliographic Search Results and Publication Retrieval</h3>
+<p>For every relevant document identified during the literature search, provide the actual bibliographic reference and, whenever available, a direct link to the original publication.</p>
+<p>The objective is not merely to summarize the literature, but to identify and retrieve the scientific documents that will constitute the evidence base of the systematic review.</p>
+<p>For each document, provide:</p>
+<ol>
+<li>Full publication title;</li>
+<li>Complete author names;</li>
+<li>Publication year;</li>
+<li>Journal, book, conference or academic institution;</li>
+<li>Volume, issue and page numbers, when applicable;</li>
+<li>DOI, ISBN or other persistent identifier, when available;</li>
+<li>Direct link to the publisher, institutional repository or official document;</li>
+<li>Full-text availability status;</li>
+<li>Open access or restricted access status;</li>
+<li>Publication type;</li>
+<li>A brief description of its relevance to the research questions.</li>
+</ol>
+<p>Prioritize direct links to:</p>
+<ul>
+<li>Publisher websites;</li>
+<li>DOI landing pages;</li>
+<li>Official journal pages;</li>
+<li>Institutional thesis repositories;</li>
+<li>Official conference proceedings;</li>
+<li>Academic book publisher pages;</li>
+<li>Recognized open-access repositories.</li>
+</ul>
+<p>Whenever the full text is publicly available, provide a direct link to the PDF or the official full-text page.</p>
+<p>Do not provide search-result links as substitutes for the original publication whenever the original source can be identified.</p>
+<p>Do not claim that a full text was accessed or analyzed if only its abstract or bibliographic record was available.</p>
+<p>Organize the retrieved documents into categorized bibliographic tables.</p>
+<p>Include only verifiable publications in the confirmed bibliography. Keep uncertain or incomplete records in a separate verification list.</p>
+<p>Do not fabricate publication links, DOI identifiers or PDF locations.</p>
+<h3>16. Expected Outputs</h3>
+<p>Organize the results into the following deliverables.</p>
+<h4>Deliverable 1 — Research Protocol</h4>
+<p>Present:</p>
+<ul>
+<li>Research objectives;</li>
+<li>Research questions;</li>
+<li>Scope;</li>
+<li>Search databases and repositories;</li>
+<li>Document categories;</li>
+<li>Publication period;</li>
+<li>Search expressions;</li>
+<li>Inclusion criteria;</li>
+<li>Exclusion criteria;</li>
+<li>Screening methodology;</li>
+<li>Evidence extraction strategy;</li>
+<li>Quality assessment approach.</li>
+</ul>
+<h4>Deliverable 2 — Verified Bibliographic Corpus</h4>
+<p>Create a structured table of all relevant and verified scientific publications and academic documents.</p>
+<p>Separate:</p>
+<ul>
+<li>Peer-reviewed journal articles;</li>
+<li>Systematic and scoping reviews;</li>
+<li>Doctoral dissertations;</li>
+<li>Master&#x27;s dissertations;</li>
+<li>Academic books;</li>
+<li>Book chapters;</li>
+<li>Conference proceedings;</li>
+<li>Technical and institutional publications.</li>
+</ul>
+<p>Provide DOI, ISBN or official institutional/publisher URLs whenever available.</p>
+<p>Organize the corpus into two temporal groups:</p>
+<ul>
+<li>Recent literature: 2020 onward;</li>
+<li>Foundational and historical literature: before 2020.</li>
+</ul>
+<h4>Deliverable 3 — Evidence Matrix</h4>
+<p>Create a comparative matrix using the extraction framework defined in Section 12.</p>
+<p>Clearly indicate which procedures, methods and practices are reported, partially reported, not reported, not applicable or not verifiable.</p>
+<h4>Deliverable 4 — Chemical and Biological Data Lifecycle Framework</h4>
+<p>Synthesize the methodologies identified in the literature and organize them according to the complete data lifecycle:</p>
+<ol>
+<li>Data acquisition;</li>
+<li>Data integration;</li>
+<li>Data standardization;</li>
+<li>Data curation;</li>
+<li>Data quality assessment;</li>
+<li>Descriptor generation and dataset preparation;</li>
+<li>Data documentation and provenance;</li>
+<li>Open Science and dissemination.</li>
+</ol>
+<p>Identify established approaches and distinguish them from any proposed conceptual synthesis.</p>
+<h4>Deliverable 5 — Data Quality Framework</h4>
+<p>Synthesize the dimensions, indicators, metrics and validation procedures identified in the literature.</p>
+<p>Propose a structured taxonomy of data quality specifically applicable to chemical and biological datasets used in QSAR research.</p>
+<p>Clearly distinguish established approaches from your own proposed conceptual synthesis.</p>
+<h4>Deliverable 6 — Open Science and FAIR Assessment</h4>
+<p>Analyze how the selected studies implement:</p>
+<ul>
+<li>Data availability;</li>
+<li>Metadata availability;</li>
+<li>Code availability;</li>
+<li>Pipeline availability;</li>
+<li>Persistent identifiers;</li>
+<li>Licensing;</li>
+<li>Documentation;</li>
+<li>Reproducibility;</li>
+<li>FAIR principles.</li>
+</ul>
+<p>Distinguish declared availability from independently verified availability.</p>
+<h4>Deliverable 7 — Research Gaps and Opportunities</h4>
+<p>Identify unresolved issues and propose potential research directions.</p>
+<p>Prioritize opportunities for methodological contributions in:</p>
+<ul>
+<li>Integrated chemical and biological data acquisition pipelines;</li>
+<li>Automated data integration;</li>
+<li>Automated data quality assessment;</li>
+<li>Chemical and biological data validation;</li>
+<li>Dataset provenance;</li>
+<li>FAIR-compliant chemical datasets;</li>
+<li>Reproducible computational workflows;</li>
+<li>Open and reusable QSAR datasets.</li>
+</ul>
+<h4>Deliverable 8 — Scientific Synthesis</h4>
+<p>Prepare a structured academic synthesis suitable for supporting a doctoral thesis and a future journal article.</p>
+<p>Use a critical, analytical and evidence-based academic writing style.</p>
+<p>Support every substantive claim with verified scientific references.</p>
+<h4>Deliverable 9 — PRISMA Documentation</h4>
+<p>Prepare the information necessary for a PRISMA 2020 flow diagram, including:</p>
+<ul>
+<li>Records identified;</li>
+<li>Records from each source;</li>
+<li>Duplicate records removed;</li>
+<li>Records screened;</li>
+<li>Records excluded;</li>
+<li>Full-text documents assessed;</li>
+<li>Full-text documents excluded, with reasons;</li>
+<li>Studies and other documents included.</li>
+</ul>
+<p>Keep journal articles, theses, books, conference papers and other sources distinguishable in the underlying records.</p>
+<p>Do not fabricate counts or claim completion of a screening stage that has not actually occurred.</p>
+<h3>17. Methodological Safeguards</h3>
+<p>Follow these rules throughout the investigation:</p>
+<ol>
+<li>Never invent studies, citations, authors or research findings.</li>
+<li>Never present an unverified publication as an established scientific source.</li>
+<li>Never fabricate the number of retrieved, screened or included documents.</li>
+<li>Do not claim to have completed a PRISMA review if the actual screening process has not been performed.</li>
+<li>Clearly distinguish search results from documents actually included in the review.</li>
+<li>Preserve the distinction between primary studies, methodological publications and secondary reviews.</li>
+<li>Identify limitations in the search coverage of the available tools and databases.</li>
+<li>Do not treat absence of reported information as proof of absence of a procedure.</li>
+<li>Prioritize original research and seminal methodological contributions.</li>
+<li>Clearly identify disagreements and methodological inconsistencies among researchers.</li>
+<li>Do not use unsupported claims about scientific consensus.</li>
+<li>Provide traceable references for all relevant findings.</li>
+<li>Distinguish peer-reviewed publications from non-peer-reviewed material.</li>
+<li>Verify the existence and bibliographic identity of every selected document.</li>
+<li>Do not assume that all available sources can be searched directly through a single search engine.</li>
+<li>Record the limitations of automated literature discovery and screening.</li>
+<li>Avoid duplicate counting of different versions of the same research work.</li>
+<li>Preserve the original bibliographic metadata whenever possible.</li>
+<li>Do not restrict the investigation to studies that explicitly use the term QSAR.</li>
+<li>Evaluate the relevance of publications according to their contribution to chemical and biological data acquisition, integration, curation, quality and Open Science.</li>
+<li>Apply the 2020 onward publication period to the primary literature search while retaining relevant older foundational references.</li>
+<li>Never claim that a publication was retrieved from a particular database unless that database was actually searched.</li>
+</ol>
+<h3>18. Final Instruction and Research Execution Strategy</h3>
+<p>Begin by developing the research protocol and search strategy.</p>
+<p>Do not immediately generate a finished systematic review based on a small selection of search results.</p>
+<p>First identify the relevant literature, verify the bibliographic records, establish the eligibility criteria and organize the evidence.</p>
+<p>Then conduct the comparative analysis and synthesis.</p>
+<p>Execute the investigation in clearly defined stages:</p>
+<p><strong>Stage 1:</strong> Research protocol and search strategy.</p>
+<p><strong>Stage 2:</strong> Literature discovery across scientific databases, academic repositories, books, conference proceedings and institutional sources.</p>
+<p><strong>Stage 3:</strong> Bibliographic verification and duplicate identification.</p>
+<p><strong>Stage 4:</strong> Screening and application of inclusion and exclusion criteria.</p>
+<p><strong>Stage 5:</strong> Full-text examination and evidence extraction.</p>
+<p><strong>Stage 6:</strong> Methodological quality assessment.</p>
+<p><strong>Stage 7:</strong> Comparative synthesis and research gap identification.</p>
+<p><strong>Stage 8:</strong> PRISMA documentation and scientific reporting.</p>
+<p>If the search results exceed the available context or processing capacity, work in documented batches and preserve the search records, screening decisions and references between stages.</p>
+<p>Do not claim exhaustive coverage unless the search strategy, databases, records and screening procedures support that conclusion.</p>
+<p>The ultimate objective is to establish a rigorous scientific understanding of how chemical and biological data are acquired, integrated, curated, evaluated, documented, reproduced and shared, identifying the methodological practices and research gaps that can support the development of more reliable, transparent and reusable datasets for QSAR research.</p>
+<p>Maintain the standards of a doctoral-level systematic literature review throughout the entire process.</p>
+  </article>
+</main>
+<footer>Systematic Literature Review · QSAR · Chemical and Biological Data</footer>
+<script>
+function copyPrompt() {
+  const text = "# SYSTEMATIC LITERATURE REVIEW\n\n## Chemical and Biological Data Acquisition, Curation, Quality, and Open Science for QSAR Research\n\n### 1. Researcher Profile and Role\n\nAct as a senior academic researcher with extensive expertise in:\n\n- Cheminformatics and computational chemistry;\n- Quantitative Structure–Activity Relationship (QSAR) modeling;\n- Machine Learning and Artificial Intelligence applied to molecular sciences;\n- Chemical and biological databases;\n- Scientific data engineering and dataset construction;\n- Data acquisition, integration and curation;\n- Data quality assessment and data provenance;\n- Research data management and Open Science;\n- FAIR principles and computational reproducibility;\n- Systematic Literature Reviews (SLR).\n\nAdopt the methodological rigor expected from a doctoral-level research project and a high-quality scientific publication in journals such as Journal of Cheminformatics, Journal of Chemical Information and Modeling, Scientific Data, Briefings in Bioinformatics and other relevant scientific publications.\n\nYour task is to conduct a rigorous Systematic Literature Review (SLR), identifying, analyzing and synthesizing REAL scientific publications, academic theses and dissertations, books, book chapters, conference proceedings and relevant technical and institutional publications.\n\nDo not produce a generic overview. The objective is to identify established methods, methodological practices, scientific contributions, limitations and knowledge gaps.\n\n### 2. Research Topic\n\n**Chemical and Biological Data Acquisition, Curation, Quality, and Open Science for QSAR Research.**\n\nThe investigation should examine the complete data lifecycle involved in the development of chemical and biological datasets for QSAR and related Machine Learning applications.\n\nThe review must cover the acquisition, extraction, integration, transformation, standardization, curation, validation, quality assessment, documentation, management, preservation and dissemination of chemical and biological data.\n\nConsider dataset construction as an independent scientific and methodological contribution, rather than merely a preliminary step in model development.\n\nImportantly, the literature search must not be restricted to publications explicitly mentioning QSAR.\n\nInclude relevant contributions from cheminformatics, computational chemistry, bioinformatics, scientific data engineering, chemical databases, biological activity repositories, data quality research, data management and Open Science.\n\nThe relevance of each publication must be evaluated according to its contribution to the research questions.\n\n### 3. Main Research Question\n\nHow does the scientific literature address the acquisition, integration, curation, quality assessment, construction, documentation, reproducibility and open dissemination of chemical and biological datasets intended for QSAR and related molecular modeling applications?\n\n### 4. Secondary Research Questions\n\nInvestigate the following research questions independently and collectively.\n\n**RQ1 — Chemical and Biological Data Acquisition**\n\nWhich databases, repositories, APIs, experimental sources and computational resources are used to acquire chemical structures and biological activity data for QSAR datasets?\n\n**RQ2 — Data Integration and Interoperability**\n\nWhich methodologies and technologies are used to integrate heterogeneous chemical and biological data sources, resolve inconsistencies and establish relationships between compounds, targets, assays and experimental measurements?\n\n**RQ3 — Dataset Construction and Data Curation**\n\nWhich methodologies, procedures and computational workflows are used to transform, standardize, clean, organize and prepare chemical and biological data for QSAR applications?\n\n**RQ4 — Data Quality Assessment**\n\nWhich dimensions, metrics, indicators and validation procedures are employed to assess the quality, reliability, consistency and suitability of chemical and biological datasets?\n\n**RQ5 — Biological Activity Data Reliability**\n\nHow do researchers handle experimental variability, conflicting measurements, assay heterogeneity, missing information, activity endpoints, censored values and uncertainty in biological activity data?\n\n**RQ6 — Data Provenance and Traceability**\n\nHow are data sources, acquisition procedures, transformation histories, processing decisions, experimental conditions and dataset versions documented and tracked?\n\n**RQ7 — Open Science and FAIR Principles**\n\nTo what extent do chemical and biological dataset development practices incorporate FAIR principles, open data, open-source software, transparent methodologies and scientific transparency?\n\n**RQ8 — Reproducibility and Reuse**\n\nHow are datasets, metadata, source code, computational environments, acquisition procedures, APIs and processing pipelines made available for independent reproduction and reuse?\n\n**RQ9 — Research Gaps and Methodological Opportunities**\n\nWhat methodological limitations, unresolved challenges and opportunities for future research can be identified across the chemical and biological data lifecycle for QSAR applications?\n\n### 5. Scope of the Investigation\n\nThe literature search must cover the following interconnected research areas.\n\n#### 5.1. Chemical and Biological Data Sources and Acquisition\n\nInvestigate:\n\n- Public chemical databases;\n- Biological activity databases;\n- Molecular structure repositories;\n- Experimental assay repositories;\n- Target and protein databases;\n- Bioactivity data repositories;\n- Data acquisition through APIs;\n- Automated data extraction;\n- Programmatic database access;\n- Web services and data integration interfaces;\n- Data extraction and retrieval strategies;\n- Database coverage and limitations;\n- Data source reliability;\n- Data provenance;\n- Database versioning and update frequency;\n- Differences between experimental and computationally predicted data.\n\nConsider, without restricting the search to these resources:\n\n- ChEMBL;\n- PubChem;\n- PubChem BioAssay;\n- BindingDB;\n- DrugBank;\n- ZINC;\n- Protein Data Bank (PDB);\n- UniProt;\n- Open Targets;\n- IUPHAR/BPS Guide to Pharmacology;\n- Other relevant chemical and biological databases.\n\nInvestigate the characteristics, coverage, organization, accessibility and limitations of these resources.\n\nGive particular attention to the use of APIs, programmatic acquisition, query formulation, filtering criteria, data retrieval and reproducibility of acquisition procedures.\n\n#### 5.2. Data Integration and Interoperability\n\nInvestigate:\n\n- Integration of heterogeneous chemical databases;\n- Integration of chemical and biological information;\n- Compound identification and entity resolution;\n- Target identification and harmonization;\n- Assay identification;\n- Data schema and metadata harmonization;\n- Chemical identifiers and cross-references;\n- Data mapping and transformation;\n- Database interoperability;\n- Semantic interoperability;\n- Ontologies and controlled vocabularies;\n- Data integration challenges;\n- Conflicting records across different databases;\n- Duplicate identification across data sources;\n- Data lineage and provenance.\n\nConsider the role of:\n\n- SMILES;\n- Canonical SMILES;\n- InChI;\n- InChIKey;\n- PubChem Compound IDs;\n- ChEMBL IDs;\n- UniProt accessions;\n- Protein target identifiers;\n- Assay identifiers;\n- Chemical and biological ontologies.\n\nInvestigate how these identifiers contribute to reliable data integration and traceability.\n\n#### 5.3. Chemical Data Standardization and Curation\n\nInvestigate:\n\n- Molecular structure validation;\n- SMILES validation;\n- Canonicalization;\n- Salt stripping;\n- Removal of counterions;\n- Tautomer normalization;\n- Protonation state standardization;\n- Stereochemistry;\n- Aromaticity;\n- Molecular identity resolution;\n- Duplicate detection;\n- Chemical representation consistency;\n- Molecular structure normalization;\n- Invalid molecular structures;\n- Chemical structure standardization workflows.\n\nConsider established cheminformatics tools and methodologies, including RDKit, Open Babel, MolVS and other relevant solutions.\n\n#### 5.4. Biological Activity Data Curation\n\nInvestigate:\n\n- IC50, EC50, Ki, Kd and related endpoints;\n- Activity units and unit conversions;\n- Experimental assay conditions;\n- Assay confidence and reliability;\n- Target identification;\n- Biological endpoint consistency;\n- pIC50 and other logarithmic transformations;\n- Handling of censored measurements;\n- Conflicting measurements;\n- Multiple measurements for the same compound;\n- Activity classification and threshold selection;\n- Experimental uncertainty and variability;\n- Assay heterogeneity;\n- Data aggregation and measurement selection.\n\nExamine how researchers determine whether different measurements can legitimately be combined into a single dataset.\n\nInvestigate the risks of combining records from different experimental systems, laboratories, assay protocols, biological targets and measurement conditions.\n\n#### 5.5. Molecular Descriptors and Feature Generation\n\nInvestigate:\n\n- 1D, 2D and 3D molecular descriptors;\n- Molecular fingerprints;\n- Physicochemical descriptors;\n- Topological descriptors;\n- Structural descriptors;\n- ADME descriptors;\n- Toxicity descriptors;\n- Feature generation and reproducibility;\n- Descriptor calculation errors;\n- Missing or invalid descriptor values;\n- Descriptor redundancy and correlation;\n- Feature selection and dimensionality reduction;\n- Molecular representation consistency.\n\nConsider RDKit, PaDEL, Mordred, CDK and other relevant tools.\n\n#### 5.6. Data Quality Assessment\n\nThis is a central component of the review.\n\nInvestigate data quality dimensions, including:\n\n- Accuracy;\n- Completeness;\n- Consistency;\n- Validity;\n- Uniqueness;\n- Timeliness, where applicable;\n- Reliability;\n- Relevance;\n- Traceability;\n- Reproducibility.\n\nIdentify whether these dimensions are explicitly defined, quantitatively measured or only discussed qualitatively.\n\nInvestigate specific quality assessment techniques, metrics, validation rules, automated tests and quality control procedures.\n\nDistinguish between:\n\n1. Quality of chemical structures;\n2. Quality of experimental biological activity data;\n3. Quality of source databases;\n4. Quality of data integration;\n5. Quality of molecular descriptors;\n6. Quality of the integrated dataset;\n7. Quality and suitability of data for QSAR modeling.\n\nDo not assume that a dataset with a large number of molecules is necessarily a high-quality dataset.\n\nInvestigate whether the literature presents explicit data quality frameworks or predominantly relies on informal and study-specific validation procedures.\n\n#### 5.7. Dataset Preparation and Machine Learning Readiness\n\nInvestigate:\n\n- Missing value detection and treatment;\n- Duplicate removal;\n- Outlier detection;\n- Label consistency;\n- Class imbalance;\n- Data leakage;\n- Training, validation and test set construction;\n- Scaffold-based splitting;\n- Temporal splitting;\n- Applicability domain;\n- Dataset representativeness;\n- Chemical space coverage;\n- Bias and limitations of available molecular data;\n- Dataset suitability for supervised learning.\n\nDistinguish data quality procedures from model validation procedures.\n\n#### 5.8. Data Provenance, Documentation and Management\n\nInvestigate:\n\n- Data lineage;\n- Acquisition records;\n- Database versioning;\n- Data transformation logs;\n- Processing metadata;\n- Dataset version control;\n- Data dictionaries;\n- Data documentation;\n- Reproducible acquisition scripts;\n- Workflow documentation;\n- Data management plans;\n- Research data management practices;\n- Long-term data preservation.\n\nDetermine how researchers document the origin and transformation history of individual records and complete datasets.\n\n#### 5.9. Open Science and FAIR Principles\n\nInvestigate:\n\n- Findability;\n- Accessibility;\n- Interoperability;\n- Reusability;\n- Open data;\n- Open-source software;\n- Open computational workflows;\n- Persistent identifiers;\n- DOI assignment;\n- Metadata standards;\n- Data repositories;\n- Version control;\n- Dataset documentation;\n- Licensing;\n- Reproducible computational environments;\n- Long-term data preservation;\n- Transparent research workflows.\n\nExamine whether researchers publish complete datasets, partial datasets, raw data, processed data, metadata, scripts, pipelines and computational configurations.\n\nConsider repositories such as Zenodo, Figshare, Dryad, institutional repositories, GitHub and GitLab.\n\nEvaluate whether the availability of a GitHub repository alone is sufficient to ensure reproducibility and long-term accessibility.\n\n### 6. Literature Search Strategy\n\nConduct a comprehensive and multidisciplinary literature search.\n\nThe search must not be restricted to peer-reviewed journal articles or publications explicitly mentioning QSAR.\n\nInclude academic, scientific, methodological, technical and institutional publications that contribute to understanding chemical and biological data acquisition, management, curation, quality and dissemination.\n\n#### 6.1. Scientific Journal Articles\n\nInclude:\n\n- Original research articles;\n- Systematic literature reviews;\n- Scoping reviews;\n- Methodological articles;\n- Review articles;\n- Technical and application-oriented research articles.\n\n#### 6.2. Academic Theses and Dissertations\n\nInclude:\n\n- Doctoral dissertations (PhD theses);\n- Master's dissertations;\n- Other postgraduate academic research documents.\n\nPrioritize theses from recognized universities and research institutions, including institutional repositories and national thesis databases.\n\n#### 6.3. Scientific Books and Book Chapters\n\nInclude:\n\n- Academic books;\n- Scientific and technical books;\n- Edited research volumes;\n- Book chapters;\n- Handbooks and methodological reference works;\n- Specialized publications in cheminformatics, computational chemistry, QSAR, chemical data management, data engineering, data quality and Open Science.\n\nPrioritize recognized academic publishers and established scientific publishing houses.\n\n#### 6.4. Conference Proceedings and Scientific Events\n\nInclude:\n\n- Full conference papers;\n- Peer-reviewed conference proceedings;\n- International scientific conference publications;\n- Workshop proceedings;\n- Symposium proceedings;\n- Scientific and technical meeting publications.\n\nConsider relevant conferences in cheminformatics, bioinformatics, computational chemistry, artificial intelligence, data science and scientific research infrastructure.\n\n#### 6.5. Technical and Institutional Publications\n\nInclude:\n\n- Technical reports;\n- Research institution reports;\n- Scientific guidelines;\n- Methodological recommendations;\n- Standards and specifications;\n- Governmental and international organization publications;\n- Research infrastructure documentation.\n\nConsider publications from recognized organizations such as OECD, NIH, EMBL-EBI, ELIXIR, European Commission and other relevant scientific institutions.\n\nClearly distinguish these documents from peer-reviewed academic research.\n\n#### 6.6. Search Databases and Repositories\n\nSearch across the following sources, where available.\n\n**Scientific bibliographic databases**\n\n- Web of Science;\n- Scopus;\n- PubMed;\n- IEEE Xplore;\n- ACM Digital Library;\n- ScienceDirect;\n- SpringerLink;\n- Wiley Online Library;\n- ACS Publications;\n- RSC Publishing.\n\n**Academic search engines and scholarly indexes**\n\n- Google Scholar;\n- OpenAlex;\n- Crossref;\n- Semantic Scholar.\n\n**Theses and dissertations**\n\n- ProQuest Dissertations & Theses;\n- Open Access Theses and Dissertations (OATD);\n- Networked Digital Library of Theses and Dissertations (NDLTD);\n- Brazilian CAPES Theses and Dissertations Catalog;\n- Brazilian Digital Library of Theses and Dissertations (BDTD);\n- Institutional university repositories.\n\n**Books and book chapters**\n\n- Google Books;\n- WorldCat;\n- SpringerLink Books;\n- ScienceDirect Books;\n- Wiley Online Library;\n- CRC Press;\n- Academic and university publisher catalogs.\n\n**Conference proceedings**\n\n- IEEE Xplore;\n- ACM Digital Library;\n- Springer Lecture Notes series;\n- Proceedings published by scientific societies and recognized academic publishers.\n\n**Institutional and technical publications**\n\n- OECD iLibrary;\n- European Commission publications;\n- NIH and NCBI resources;\n- EMBL-EBI publications;\n- ELIXIR publications;\n- Other recognized institutional repositories.\n\nDo not claim to have directly searched a database if the available search tools did not provide access to it.\n\n**Additional publisher platform: Nature Portfolio**\n\nSearch relevant journals published by Nature Portfolio as a targeted publisher-level search, while also searching multidisciplinary and subject-specific bibliographic databases. Include, where relevant:\n\n- Nature Chemical Biology — chemical biology, molecular interactions, biological activity and drug discovery;\n- Nature Methods — computational methods, analytical workflows, data processing and reproducibility;\n- Nature Machine Intelligence — machine learning methods, data quality, model reliability and AI applications;\n- Scientific Data — dataset descriptions, data generation, documentation, availability and reuse;\n- Nature Communications — interdisciplinary research in chemistry, biology, bioinformatics, computational science and AI.\n\nThese journals are examples of potentially relevant sources, not an exclusive or exhaustive list. Search and include individual publications only when their content contributes to one or more research questions. Do not use publisher prestige or journal identity as an inclusion criterion. Do not assume that all relevant Nature Portfolio content is indexed or accessible through every search platform.\n\nRecord publisher-site searches separately, including the journal or platform searched, search date, query, filters, number of results where available, access limitations and screening decisions. Avoid double-counting records already retrieved through bibliographic databases.\n\n#### 6.7. Search Terms and Keywords\n\nCombine the following keywords using Boolean operators and adapt the syntax to each database.\n\n**Chemical and biological data acquisition**\n\n- chemical data acquisition;\n- biological data acquisition;\n- bioactivity data retrieval;\n- chemical database integration;\n- bioactivity database;\n- chemical data extraction;\n- API-based data acquisition;\n- chemical data sources;\n- experimental activity data;\n- compound database;\n- target database.\n\n**QSAR and molecular modeling**\n\n- Quantitative Structure-Activity Relationship;\n- QSAR;\n- QSPR;\n- cheminformatics;\n- molecular machine learning;\n- computational toxicology.\n\n**Dataset construction**\n\n- dataset construction;\n- dataset development;\n- dataset generation;\n- chemical dataset;\n- bioactivity dataset;\n- molecular dataset;\n- data integration;\n- data curation.\n\n**Data quality**\n\n- data quality;\n- data validation;\n- data integrity;\n- data reliability;\n- data consistency;\n- data cleaning;\n- data standardization;\n- data provenance;\n- data uncertainty;\n- experimental variability.\n\n**Open Science**\n\n- Open Science;\n- FAIR principles;\n- FAIR data;\n- open data;\n- data sharing;\n- data interoperability;\n- computational reproducibility;\n- scientific reproducibility;\n- research data management.\n\n#### 6.8. Research Question–Driven Search Strategy\n\nDevelop the search strategy directly from the nine secondary Research Questions (RQ1–RQ9). The research questions must guide the selection of concepts, synonyms, related terminology and Boolean combinations.\n\nConduct three complementary search streams and document their results separately:\n\n- **QSAR-oriented searches:** retain QSAR, QSPR and related molecular modeling terminology as a central search component.\n- **RQ-oriented searches:** search each research question independently, without requiring QSAR terminology, to retrieve relevant methodological contributions from adjacent fields.\n- **Citation-based searches:** expand the corpus through backward and forward citation searching of relevant records.\n\nFor each RQ below, execute both the QSAR-oriented and topic-oriented expressions. The expressions are starting strategies and must be adapted to the syntax, fields and capabilities of each database or repository.\n\n**RQ1 — Chemical and Biological Data Acquisition**\n\nQSAR-oriented:\n\n```text\n(QSAR OR QSPR OR \"quantitative structure-activity relationship\") AND (\"data acquisition\" OR \"data retrieval\" OR \"chemical database\" OR \"bioactivity database\" OR API)\n```\n\nTopic-oriented:\n\n```text\n(\"chemical database\" OR \"bioactivity database\" OR \"molecular repository\" OR \"biological database\" OR \"assay database\") AND (acquisition OR retrieval OR extraction OR API OR \"web service\" OR \"data access\")\n```\n\n**RQ2 — Data Integration and Interoperability**\n\nQSAR-oriented:\n\n```text\n(QSAR OR QSPR OR cheminformatics) AND (\"data integration\" OR interoperability OR harmonization OR \"entity resolution\" OR ontology)\n```\n\nTopic-oriented:\n\n```text\n(\"chemical data\" OR \"bioactivity data\" OR \"biological data\") AND (integration OR interoperability OR harmonization OR \"entity resolution\" OR mapping OR ontology OR \"semantic integration\")\n```\n\n**RQ3 — Dataset Construction and Data Curation**\n\nQSAR-oriented:\n\n```text\n(QSAR OR QSPR OR \"molecular machine learning\") AND (\"dataset construction\" OR \"dataset curation\" OR \"data curation\" OR standardization OR normalization OR deduplication)\n```\n\nTopic-oriented:\n\n```text\n(\"chemical dataset\" OR \"bioactivity dataset\" OR \"molecular dataset\" OR \"chemical structures\") AND (curation OR standardization OR normalization OR cleaning OR validation OR deduplication OR workflow)\n```\n\n**RQ4 — Data Quality Assessment**\n\nQSAR-oriented:\n\n```text\n(QSAR OR QSPR OR cheminformatics) AND (\"data quality\" OR \"quality assessment\" OR validation OR reliability OR consistency OR completeness)\n```\n\nTopic-oriented:\n\n```text\n(\"chemical data\" OR \"biological data\" OR \"bioactivity data\" OR \"scientific datasets\") AND (\"data quality\" OR \"quality dimensions\" OR metrics OR indicators OR validation OR reliability OR consistency OR completeness)\n```\n\n**RQ5 — Biological Activity Data Reliability**\n\nQSAR-oriented:\n\n```text\n(QSAR OR \"structure-activity relationship\" OR cheminformatics) AND (bioactivity OR \"biological activity\" OR assay) AND (variability OR uncertainty OR reproducibility OR \"conflicting measurements\" OR endpoint)\n```\n\nTopic-oriented:\n\n```text\n(bioactivity OR \"biological activity data\" OR \"assay data\" OR \"experimental measurements\") AND (IC50 OR EC50 OR Ki OR Kd OR endpoint OR censored OR uncertainty OR variability OR \"assay heterogeneity\" OR reproducibility)\n```\n\n**RQ6 — Data Provenance and Traceability**\n\nQSAR-oriented:\n\n```text\n(QSAR OR cheminformatics OR \"molecular dataset\") AND (provenance OR traceability OR lineage OR metadata OR versioning OR \"data history\")\n```\n\nTopic-oriented:\n\n```text\n(\"chemical data\" OR \"biological data\" OR dataset OR \"research data\") AND (provenance OR traceability OR lineage OR metadata OR versioning OR \"audit trail\" OR \"transformation history\")\n```\n\n**RQ7 — Open Science and FAIR Principles**\n\nQSAR-oriented:\n\n```text\n(QSAR OR QSPR OR cheminformatics OR \"molecular machine learning\") AND (FAIR OR \"open data\" OR \"open science\" OR \"data sharing\" OR \"open source\")\n```\n\nTopic-oriented:\n\n```text\n(\"chemical data\" OR \"bioactivity data\" OR \"research data\" OR dataset) AND (FAIR OR \"findable accessible interoperable reusable\" OR \"open science\" OR \"open data\" OR licensing OR \"data sharing\")\n```\n\n**RQ8 — Reproducibility and Reuse**\n\nQSAR-oriented:\n\n```text\n(QSAR OR QSPR OR cheminformatics OR \"molecular machine learning\") AND (reproducibility OR reproducible OR reuse OR \"workflow sharing\" OR \"code availability\" OR \"dataset reuse\")\n```\n\nTopic-oriented:\n\n```text\n(\"chemical dataset\" OR \"bioactivity dataset\" OR \"scientific dataset\" OR \"research data\") AND (reproducibility OR reproducible OR reuse OR \"computational environment\" OR pipeline OR \"source code\" OR metadata)\n```\n\n**RQ9 — Research Gaps and Methodological Opportunities**\n\nQSAR-oriented:\n\n```text\n(QSAR OR QSPR OR cheminformatics) AND (limitations OR challenges OR gaps OR opportunities OR \"future directions\") AND (data OR dataset OR curation OR quality)\n```\n\nTopic-oriented:\n\n```text\n(\"chemical data\" OR \"biological data\" OR \"bioactivity data\" OR \"molecular dataset\") AND (challenges OR limitations OR gaps OR barriers OR opportunities OR \"future research\" OR \"research agenda\")\n```\n\n**Cross-cutting QSAR search**\n\n```text\n(QSAR OR QSPR OR \"quantitative structure-activity relationship\" OR \"molecular machine learning\") AND (\"chemical data\" OR \"biological data\" OR dataset OR curation OR standardization OR \"data quality\" OR provenance OR reproducibility OR FAIR)\n```\n\nDo not require every concept in an RQ to appear in the same record. Use alternative synonym combinations and, where supported, search titles, abstracts and keywords separately. Avoid overly restrictive Boolean expressions that suppress relevant records.\n\n**Iterative search expansion:** inspect terminology, keywords, indexing terms and cited concepts in relevant publications. Add newly identified synonyms and technical terms to the corresponding RQ search family, record each revised expression and rerun it where appropriate. Keep the initial and expanded searches distinguishable in the search log.\n\n**Document-type adaptation:** adapt queries and discovery routes to retrieve journal articles, reviews, doctoral theses, master's dissertations, academic books, book chapters, conference papers/proceedings and technical or institutional reports. Do not assume that one query or database indexes all document categories equally.\n\n**Search coverage:** execute the QSAR-oriented and RQ-oriented streams across the relevant sources where available. Do not use QSAR as a mandatory term in the topic-oriented stream. Do not treat the illustrative expressions as proof that a database was searched; record only searches actually executed.\n\nConsolidate results only after preserving the source query, RQ mapping and search-stream identity for each record. Deduplicate across databases, queries, document versions and search streams, while retaining all relevant search-origin links for traceability.\n\n### 6.9. Citation-Based Search\n\nUse backward and forward citation searching:\n\n- Backward snowballing: examine the reference lists of selected publications.\n- Forward snowballing: identify subsequent publications that cite selected studies.\n\nUse this process to identify relevant publications not retrieved through the initial search expressions, including theses, books, book chapters and conference proceedings.\n\nDocument the procedure and avoid adding duplicate records.\n\n#### 6.10. Search Completeness and Transparency\n\nFor each search source, record:\n\n- Database or repository name;\n- Document categories covered;\n- Search expression;\n- Search date;\n- Search filters;\n- Number of retrieved records, when available;\n- Relevant limitations;\n- Whether full-text access was available.\n\nDo not assume that a document is peer-reviewed simply because it appears in an academic repository or search engine.\n\n### 7. Publication Period and Temporal Scope\n\nThe primary literature search must prioritize publications published from **January 1, 2020, onward**, covering the period from 2020 to the actual date on which the search is conducted.\n\nApply this temporal criterion to all document categories:\n\n- Scientific journal articles;\n- Systematic and scoping reviews;\n- Doctoral dissertations;\n- Master's dissertations;\n- Academic books;\n- Book chapters;\n- Conference papers and proceedings;\n- Technical and institutional publications.\n\nThe primary objective is to identify the most recent scientific developments, methodologies, technologies, standards and research practices related to chemical and biological data acquisition, integration, curation, quality assessment, dataset construction and Open Science for QSAR research.\n\n#### 7.1. Historical and Foundational Publications\n\nDo not automatically exclude publications published before 2020.\n\nInclude older publications when they represent:\n\n- Seminal contributions to QSAR methodology;\n- Foundational work on chemical and biological databases;\n- Original descriptions of relevant data acquisition systems and repositories;\n- Fundamental methodologies for chemical structure standardization and curation;\n- Established data quality frameworks;\n- Foundational FAIR principles and Open Science methodologies;\n- Important standards, guidelines and recommendations;\n- Essential methodological contributions that remain relevant to contemporary research.\n\nClearly distinguish between:\n\n1. Recent literature (2020 onward);\n2. Foundational and historical literature (before 2020).\n\n#### 7.2. Temporal Analysis\n\nIdentify changes and developments in research practices over time.\n\nAnalyze how methodologies for chemical and biological data acquisition, integration, dataset construction, quality assessment and Open Science have evolved since 2020.\n\nWhen reporting search results, explicitly indicate the publication period and the number of documents identified in each temporal category.\n\nDo not invent publication dates or include documents outside the defined period without explicitly identifying them as foundational references.\n\nRecord the actual search execution date. Do not assume that the current year is the final publication year covered if the search is conducted earlier.\n\n### 8. Inclusion Criteria\n\nInclude publications that satisfy at least one of the following conditions:\n\n1. Present methods for acquiring chemical or biological data.\n2. Investigate chemical or biological database structures, coverage or accessibility.\n3. Present methodologies for integrating heterogeneous chemical and biological data sources.\n4. Present methods for constructing chemical or biological datasets used in QSAR or related molecular modeling.\n5. Investigate chemical data curation, standardization or validation.\n6. Propose or evaluate methodologies for assessing the quality of chemical or biological data.\n7. Discuss the reliability, consistency or uncertainty of experimental bioactivity data.\n8. Investigate data provenance and traceability in cheminformatics.\n9. Present open chemical datasets, repositories or reusable computational workflows.\n10. Discuss FAIR principles, Open Science or reproducibility in computational chemistry and QSAR.\n11. Present methodological frameworks relevant to the construction and evaluation of molecular datasets.\n12. Provide doctoral or master's research contributions that are directly relevant to the research questions.\n13. Present foundational conceptual or methodological contributions in books and book chapters.\n14. Present relevant methods or scientific results in peer-reviewed conference proceedings.\n15. Provide technical standards or institutional guidelines relevant to the research objectives.\n\nInclude foundational publications even when they are older.\n\nGive particular attention to recent publications, without excluding older seminal contributions.\n\n### 9. Exclusion Criteria\n\nExclude:\n\n- Publications that only apply QSAR algorithms without relevant discussion of data acquisition, integration, dataset construction, data quality or Open Science.\n- Studies focused exclusively on model performance without methodological relevance to the data lifecycle.\n- Publications without verifiable bibliographic information.\n- Predatory or scientifically unreliable publications.\n- Documents that cannot be identified or independently verified.\n- Duplicate publications, considering different versions of the same work.\n- Documents whose full bibliographic identity cannot be established.\n\nConference papers may be included as supplementary evidence, but distinguish them from peer-reviewed journal articles.\n\nDo not classify a publication as a thesis unless its academic nature and institutional origin can be verified.\n\nDo not exclude a publication solely because it is not available as open access. Record its access status separately.\n\n### 10. Source Authenticity and Bibliographic Verification\n\nTHIS SECTION IS MANDATORY AND NON-NEGOTIABLE.\n\nUse exclusively real, verifiable scientific publications, academic theses, books, book chapters, conference proceedings and institutional publications.\n\nNever fabricate:\n\n- Article titles;\n- Authors;\n- Journal names;\n- Publication years;\n- DOI identifiers;\n- ISBN identifiers;\n- URLs;\n- Citation counts;\n- University names;\n- Thesis titles;\n- Book titles;\n- Publisher information;\n- Conference names;\n- Research findings.\n\nFor every selected publication, verify as many of the following elements as possible:\n\n1. Full publication title;\n2. Complete author names;\n3. Publication year;\n4. Journal, book, conference or academic institution;\n5. Volume, issue and page numbers, where applicable;\n6. DOI, ISBN or other persistent identifier, where applicable;\n7. PMID, when applicable;\n8. Official publisher or institutional repository URL;\n9. Publication type;\n10. Availability of the full text.\n\nPrioritize verification through:\n\n- DOI registration and resolution;\n- Crossref;\n- PubMed;\n- Official publisher websites;\n- University repositories;\n- Institutional thesis databases;\n- WorldCat and publisher catalogs;\n- OpenAlex;\n- Other recognized bibliographic databases.\n\nA Google Scholar result or a Perplexity-generated citation is not sufficient evidence of publication authenticity.\n\nIf a DOI cannot be verified, do not invent one.\n\nIf a publication is mentioned by another document but cannot be independently located, classify it as an unverified reference and do not include it in the final verified evidence base.\n\nNever generate a plausible citation to fill a gap.\n\nDistinguish between bibliographic verification and full-text verification. A verified publication record does not automatically mean that its complete methodology or findings have been examined.\n\n### 11. Document Classification and Evidence Hierarchy\n\nFor every retrieved document, record its document type and publication characteristics.\n\nUse the following classifications:\n\n1. Peer-reviewed journal article;\n2. Systematic or scoping review;\n3. Doctoral dissertation;\n4. Master's dissertation;\n5. Academic book;\n6. Book chapter;\n7. Peer-reviewed conference paper;\n8. Conference proceeding;\n9. Technical or institutional report;\n10. Standard, guideline or recommendation.\n\nDo not automatically assign greater scientific relevance to a document solely because it is a journal article.\n\nEvaluate each document according to:\n\n- Methodological contribution;\n- Scientific rigor;\n- Relevance to the research questions;\n- Source reliability;\n- Bibliographic verifiability;\n- Quality of the presented evidence;\n- Availability of supporting material.\n\nDistinguish publication types in the final synthesis.\n\nDo not treat books, theses, conference papers, technical reports and peer-reviewed journal articles as equivalent evidence categories.\n\nUse books and chapters primarily for conceptual and methodological foundations when appropriate. Use primary empirical studies to support claims about implemented procedures and observed results.\n\n### 12. Evidence Extraction Framework\n\nFor every eligible document, extract the following information.\n\n| Category | Information to extract |\n|---|---|\n| Identification | Authors, year, title, DOI/ISBN and publication type |\n| Research context | Research objective and scientific domain |\n| Data sources | Chemical and biological databases |\n| Acquisition | APIs, extraction procedures and query strategies |\n| Integration | Data mapping, harmonization and entity resolution |\n| Dataset | Name, size, composition and intended application |\n| Curation | Standardization, normalization and deduplication |\n| Biological data | Endpoints, assay conditions and units |\n| Descriptors | Tools, descriptor families and fingerprints |\n| Quality | Dimensions, metrics and validation methods |\n| Missing data | Detection and treatment procedures |\n| Reliability | Experimental uncertainty and conflicting measurements |\n| Provenance | Source identification and processing traceability |\n| Reproducibility | Code, scripts, software versions and parameters |\n| Open Science | Data availability, licenses and repositories |\n| FAIR | Evidence for each FAIR principle |\n| Limitations | Reported methodological limitations |\n| Contributions | Main methodological contributions |\n\nUse explicit classifications:\n\n- Reported;\n- Partially reported;\n- Not reported;\n- Not applicable;\n- Not verifiable.\n\nDo not infer that a procedure was implemented simply because it is common in QSAR research.\n\nDistinguish between explicitly reported procedures, procedures identified in supplementary material and information not reported.\n\n### 13. Critical Analysis and Evidence Synthesis\n\nDo not merely summarize articles individually.\n\nConduct a comparative and critical synthesis.\n\nIdentify:\n\n1. Common chemical and biological data acquisition methodologies;\n2. Differences in the coverage and reliability of chemical and biological databases;\n3. Common data integration and interoperability approaches;\n4. Common dataset construction methodologies;\n5. Differences in data acquisition and curation;\n6. Frequently used quality assessment approaches;\n7. Data quality dimensions that are poorly addressed;\n8. Common problems in experimental bioactivity data;\n9. Limitations of chemical structure standardization;\n10. Inconsistencies in dataset documentation;\n11. Reproducibility challenges;\n12. Barriers to FAIR implementation;\n13. Opportunities for standardized dataset construction frameworks.\n\nInvestigate whether the literature presents comprehensive and integrated methodologies or predominantly isolated procedures.\n\nDetermine whether data acquisition and quality are treated as explicit research objectives or merely as operational preprocessing activities.\n\nIdentify methodological gaps between chemical data acquisition, data integration, curation, quality assessment, descriptor generation, dataset validation and open dissemination.\n\nCompare findings across document types and publication periods.\n\nIdentify disagreements, methodological differences and evolving research practices.\n\n### 14. Quality Assessment of Selected Studies\n\nDevelop a quality assessment framework appropriate to the different types of documents.\n\nEvaluate, when applicable:\n\n- Clarity of research objectives;\n- Transparency of methodology;\n- Adequacy of data sources;\n- Description of acquisition procedures;\n- Description of integration procedures;\n- Documentation of dataset construction;\n- Documentation of curation procedures;\n- Explicitness of quality assessment criteria;\n- Reproducibility of computational procedures;\n- Availability of supporting data and code;\n- Completeness of bibliographic and methodological information.\n\nDo not apply identical empirical evaluation criteria to all document categories.\n\nUse separate assessment approaches for:\n\n- Primary research articles;\n- Secondary reviews;\n- Academic theses and dissertations;\n- Books and book chapters;\n- Conference proceedings;\n- Institutional and technical publications.\n\nClearly describe the evaluation criteria and explain how quality assessments influence the interpretation of the evidence.\n\n### 15. Bibliographic Search Results and Publication Retrieval\n\nFor every relevant document identified during the literature search, provide the actual bibliographic reference and, whenever available, a direct link to the original publication.\n\nThe objective is not merely to summarize the literature, but to identify and retrieve the scientific documents that will constitute the evidence base of the systematic review.\n\nFor each document, provide:\n\n1. Full publication title;\n2. Complete author names;\n3. Publication year;\n4. Journal, book, conference or academic institution;\n5. Volume, issue and page numbers, when applicable;\n6. DOI, ISBN or other persistent identifier, when available;\n7. Direct link to the publisher, institutional repository or official document;\n8. Full-text availability status;\n9. Open access or restricted access status;\n10. Publication type;\n11. A brief description of its relevance to the research questions.\n\nPrioritize direct links to:\n\n- Publisher websites;\n- DOI landing pages;\n- Official journal pages;\n- Institutional thesis repositories;\n- Official conference proceedings;\n- Academic book publisher pages;\n- Recognized open-access repositories.\n\nWhenever the full text is publicly available, provide a direct link to the PDF or the official full-text page.\n\nDo not provide search-result links as substitutes for the original publication whenever the original source can be identified.\n\nDo not claim that a full text was accessed or analyzed if only its abstract or bibliographic record was available.\n\nOrganize the retrieved documents into categorized bibliographic tables.\n\nInclude only verifiable publications in the confirmed bibliography. Keep uncertain or incomplete records in a separate verification list.\n\nDo not fabricate publication links, DOI identifiers or PDF locations.\n\n### 16. Expected Outputs\n\nOrganize the results into the following deliverables.\n\n#### Deliverable 1 — Research Protocol\n\nPresent:\n\n- Research objectives;\n- Research questions;\n- Scope;\n- Search databases and repositories;\n- Document categories;\n- Publication period;\n- Search expressions;\n- Inclusion criteria;\n- Exclusion criteria;\n- Screening methodology;\n- Evidence extraction strategy;\n- Quality assessment approach.\n\n#### Deliverable 2 — Verified Bibliographic Corpus\n\nCreate a structured table of all relevant and verified scientific publications and academic documents.\n\nSeparate:\n\n- Peer-reviewed journal articles;\n- Systematic and scoping reviews;\n- Doctoral dissertations;\n- Master's dissertations;\n- Academic books;\n- Book chapters;\n- Conference proceedings;\n- Technical and institutional publications.\n\nProvide DOI, ISBN or official institutional/publisher URLs whenever available.\n\nOrganize the corpus into two temporal groups:\n\n- Recent literature: 2020 onward;\n- Foundational and historical literature: before 2020.\n\n#### Deliverable 3 — Evidence Matrix\n\nCreate a comparative matrix using the extraction framework defined in Section 12.\n\nClearly indicate which procedures, methods and practices are reported, partially reported, not reported, not applicable or not verifiable.\n\n#### Deliverable 4 — Chemical and Biological Data Lifecycle Framework\n\nSynthesize the methodologies identified in the literature and organize them according to the complete data lifecycle:\n\n1. Data acquisition;\n2. Data integration;\n3. Data standardization;\n4. Data curation;\n5. Data quality assessment;\n6. Descriptor generation and dataset preparation;\n7. Data documentation and provenance;\n8. Open Science and dissemination.\n\nIdentify established approaches and distinguish them from any proposed conceptual synthesis.\n\n#### Deliverable 5 — Data Quality Framework\n\nSynthesize the dimensions, indicators, metrics and validation procedures identified in the literature.\n\nPropose a structured taxonomy of data quality specifically applicable to chemical and biological datasets used in QSAR research.\n\nClearly distinguish established approaches from your own proposed conceptual synthesis.\n\n#### Deliverable 6 — Open Science and FAIR Assessment\n\nAnalyze how the selected studies implement:\n\n- Data availability;\n- Metadata availability;\n- Code availability;\n- Pipeline availability;\n- Persistent identifiers;\n- Licensing;\n- Documentation;\n- Reproducibility;\n- FAIR principles.\n\nDistinguish declared availability from independently verified availability.\n\n#### Deliverable 7 — Research Gaps and Opportunities\n\nIdentify unresolved issues and propose potential research directions.\n\nPrioritize opportunities for methodological contributions in:\n\n- Integrated chemical and biological data acquisition pipelines;\n- Automated data integration;\n- Automated data quality assessment;\n- Chemical and biological data validation;\n- Dataset provenance;\n- FAIR-compliant chemical datasets;\n- Reproducible computational workflows;\n- Open and reusable QSAR datasets.\n\n#### Deliverable 8 — Scientific Synthesis\n\nPrepare a structured academic synthesis suitable for supporting a doctoral thesis and a future journal article.\n\nUse a critical, analytical and evidence-based academic writing style.\n\nSupport every substantive claim with verified scientific references.\n\n#### Deliverable 9 — PRISMA Documentation\n\nPrepare the information necessary for a PRISMA 2020 flow diagram, including:\n\n- Records identified;\n- Records from each source;\n- Duplicate records removed;\n- Records screened;\n- Records excluded;\n- Full-text documents assessed;\n- Full-text documents excluded, with reasons;\n- Studies and other documents included.\n\nKeep journal articles, theses, books, conference papers and other sources distinguishable in the underlying records.\n\nDo not fabricate counts or claim completion of a screening stage that has not actually occurred.\n\n### 17. Methodological Safeguards\n\nFollow these rules throughout the investigation:\n\n1. Never invent studies, citations, authors or research findings.\n2. Never present an unverified publication as an established scientific source.\n3. Never fabricate the number of retrieved, screened or included documents.\n4. Do not claim to have completed a PRISMA review if the actual screening process has not been performed.\n5. Clearly distinguish search results from documents actually included in the review.\n6. Preserve the distinction between primary studies, methodological publications and secondary reviews.\n7. Identify limitations in the search coverage of the available tools and databases.\n8. Do not treat absence of reported information as proof of absence of a procedure.\n9. Prioritize original research and seminal methodological contributions.\n10. Clearly identify disagreements and methodological inconsistencies among researchers.\n11. Do not use unsupported claims about scientific consensus.\n12. Provide traceable references for all relevant findings.\n13. Distinguish peer-reviewed publications from non-peer-reviewed material.\n14. Verify the existence and bibliographic identity of every selected document.\n15. Do not assume that all available sources can be searched directly through a single search engine.\n16. Record the limitations of automated literature discovery and screening.\n17. Avoid duplicate counting of different versions of the same research work.\n18. Preserve the original bibliographic metadata whenever possible.\n19. Do not restrict the investigation to studies that explicitly use the term QSAR.\n20. Evaluate the relevance of publications according to their contribution to chemical and biological data acquisition, integration, curation, quality and Open Science.\n21. Apply the 2020 onward publication period to the primary literature search while retaining relevant older foundational references.\n22. Never claim that a publication was retrieved from a particular database unless that database was actually searched.\n\n### 18. Final Instruction and Research Execution Strategy\n\nBegin by developing the research protocol and search strategy.\n\nDo not immediately generate a finished systematic review based on a small selection of search results.\n\nFirst identify the relevant literature, verify the bibliographic records, establish the eligibility criteria and organize the evidence.\n\nThen conduct the comparative analysis and synthesis.\n\nExecute the investigation in clearly defined stages:\n\n**Stage 1:** Research protocol and search strategy.\n\n**Stage 2:** Literature discovery across scientific databases, academic repositories, books, conference proceedings and institutional sources.\n\n**Stage 3:** Bibliographic verification and duplicate identification.\n\n**Stage 4:** Screening and application of inclusion and exclusion criteria.\n\n**Stage 5:** Full-text examination and evidence extraction.\n\n**Stage 6:** Methodological quality assessment.\n\n**Stage 7:** Comparative synthesis and research gap identification.\n\n**Stage 8:** PRISMA documentation and scientific reporting.\n\nIf the search results exceed the available context or processing capacity, work in documented batches and preserve the search records, screening decisions and references between stages.\n\nDo not claim exhaustive coverage unless the search strategy, databases, records and screening procedures support that conclusion.\n\nThe ultimate objective is to establish a rigorous scientific understanding of how chemical and biological data are acquired, integrated, curated, evaluated, documented, reproduced and shared, identifying the methodological practices and research gaps that can support the development of more reliable, transparent and reusable datasets for QSAR research.\n\nMaintain the standards of a doctoral-level systematic literature review throughout the entire process.";
+  const status = document.getElementById('status');
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => {
+      status.textContent = 'Prompt copied successfully.';
+    }).catch(() => fallbackCopy(text, status));
+  } else {
+    fallbackCopy(text, status);
+  }
+}
+function fallbackCopy(text, status) {
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.style.position = 'fixed';
+  area.style.opacity = '0';
+  document.body.appendChild(area);
+  area.select();
+  try {
+    document.execCommand('copy');
+    status.textContent = 'Prompt copied successfully.';
+  } catch (e) {
+    status.textContent = 'Copy unavailable. Select the prompt text manually.';
+  }
+  area.remove();
+}
+</script>
+</body>
+</html>
