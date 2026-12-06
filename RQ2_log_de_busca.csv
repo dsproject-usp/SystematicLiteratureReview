@@ -1,0 +1,4 @@
+﻿versao,fonte,expressao,data,filtros,resultados,limitacao
+RQ2 v1,search_web,UniChem cross-reference compound identifiers across databases; BioAssay Ontology BAO bioassay data semantic integration; bioactivity data integration heterogeneous databases harmonization compounds targets assays,05/12/2026,nenhum,15,Busca web geral
+RQ2 v1,search_web,InChIKey identifier duplicate compounds across databases standard InChI; chemical database overlap comparison ChEMBL PubChem BindingDB inconsistencies; knowledge graph chemical bioactivity data integration ontology drug discovery,05/12/2026,nenhum,15,Busca web geral
+RQ2 v1 (reaproveitado),Registros de RQ1 v2/v3 e corpus ampliado,Selecao por relevancia a integracao e interoperabilidade,06/12/2026,-,40,Selecao manual por titulo; sem triagem formal

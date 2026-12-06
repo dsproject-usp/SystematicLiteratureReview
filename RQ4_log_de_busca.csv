@@ -1,0 +1,6 @@
+﻿versao,fonte,expressao,data,filtros,resultados,limitacao
+RQ4,search_web,"(""chemical data"" OR ""bioactivity data"") AND (""quality assessment"" OR ""data quality dimensions"" OR ""data validation"" OR reliability) [expressao G]",06/12/2026,nenhum,19 (3 consultas somadas),Operadores podem nao ter sido interpretados
+RQ4,search_web,"(""QSAR"" OR cheminformatics) AND (""data quality"" OR ""data validation"" OR ""data integrity"" OR ""data reliability"") [expressao B]",06/12/2026,nenhum,(incluido nos 19),-
+RQ4,search_web,data quality framework molecular datasets metrics completeness consistency uniqueness validity,06/12/2026,nenhum,(incluido nos 19),Framework especifico de quimica nao localizado alem do MolJam (preprint)
+RQ4,search_web,dataset quality indicators chemical space coverage...; automated data quality assessment chemical structures...; dataset size versus quality QSAR...,06/12/2026,nenhum,16 (3 consultas somadas),-
+RQ4,search_web (teses/livros/conferencias),tese qualidade de dados quimicos QSAR...; book chapter data quality chemoinformatics...; conference paper data quality molecular property prediction benchmarks...,06/12/2026,nenhum,13 (3 consultas somadas),"Nenhuma tese direta; BDTD, CAPES, Scopus e WoS nao consultadas"

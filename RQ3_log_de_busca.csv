@@ -1,0 +1,6 @@
+﻿versao,fonte,expressao,data,filtros,resultados,limitacao
+RQ3,search_web,"(""chemical dataset"" OR ""bioactivity dataset"" OR ""molecular dataset"") AND (curation OR standardization OR normalization OR validation) [expressao E]",06/12/2026,nenhum,13 (3 consultas somadas),Operadores podem nao ter sido interpretados
+RQ3,search_web,chemical structure standardization tautomer salt stripping stereochemistry RDKit MolVS ChEMBL structure pipeline,06/12/2026,nenhum,(incluido nos 13),-
+RQ3,search_web,QSAR-ready dataset preparation workflow standardization duplicates removal open source,06/12/2026,nenhum,(incluido nos 13),-
+RQ3,search_web,"tautomer standardization effect on QSAR model performance chemical structure curation; (""QSAR"" OR ""QSPR"") AND (""dataset construction"" OR ""dataset development"" OR ""data curation"") [expressao A]; Open Babel RDKit CDK comparison structure handling SMILES validation errors",06/12/2026,nenhum,10 (3 consultas somadas),"Nenhum estudo comparando Open Babel, RDKit e CDK localizado"
+RQ3,"search_web (teses/livros/conferencias, pt/en)",tese curadoria padronizacao estruturas quimicas...; book chapter chemical structure standardization curation QSAR...; conference proceedings automated chemical data curation pipeline...,06/12/2026,nenhum,14 (3 consultas somadas),"BDTD, CAPES, Scopus e WoS nao consultadas"

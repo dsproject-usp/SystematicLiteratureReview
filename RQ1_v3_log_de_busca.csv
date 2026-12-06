@@ -1,0 +1,7 @@
+﻿versao,fonte,expressao,data,filtros,resultados,limitacao
+v3,search_web (motor generico),"(""chemical database"" OR ""bioactivity database"" OR ""chemical data"" OR ""biological activity data"") AND (acquisition OR retrieval OR extraction OR API OR integration)",06/12/2026,nenhum,"8 (3 consultas somadas, 1a chamada)",Operadores booleanos podem nao ser interpretados
+v3,search_web,bioactivity databases comparison coverage reliability ChEMBL PubChem BindingDB review,06/12/2026,nenhum,(incluido nos 8),idem
+v3,search_web,programmatic access bioactivity data API reproducibility dataset version ChEMBL release,06/12/2026,nenhum,(incluido nos 8),idem
+v3,"search_web (teses, pt/en)",tese OR dissertacao bancos de dados quimicos bioatividade ChEMBL PubChem aquisicao dados modelagem,06/12/2026,nenhum,"12 (3 consultas somadas, 2a chamada)","BDTD/CAPES nao consultadas diretamente; repositorios USP, UFPB, UFG, UFPR, Leiden, Cambridge e VU apareceram por indexacao geral"
+v3,search_web (teses),PhD thesis chemical bioactivity databases data sources acquisition machine learning,06/12/2026,nenhum,(incluido nos 12),idem
+v3,search_web (conferencias),conference paper bioactivity database chemical data retrieval workshop proceedings,06/12/2026,nenhum,(incluido nos 12),Um artigo de conferencia (ICLR 2025) identificado
