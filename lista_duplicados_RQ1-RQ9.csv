@@ -1,0 +1,74 @@
+﻿Grupo,Título do registro duplicado,Ano,DOI/URL,RQ do registro principal,Arquivo do registro principal,Linha principal no CSV,RQ do registro duplicado,Arquivo do registro duplicado,Linha do registro duplicado no CSV,Total de ocorrências do identificador
+G01,BindingDB in 2024: a FAIR knowledgebase of protein-small molecule binding data,2025,doi:10.1093/nar/gkae1075,RQ1,RQ1_v3.csv,4,RQ2,RQ2_completo.csv,26,3
+G01,BindingDB in 2024: a FAIR knowledgebase of protein-small molecule binding data,2025,doi:10.1093/nar/gkae1075,RQ1,RQ1_v3.csv,4,RQ7,RQ7_completo.csv,3,3
+G02,Exploiting PubChem and other public databases for virtual screening,2025,https://www.tandfonline.com/doi/full/10.1080/17460441.2025.2558161,RQ1,RQ1_v3.csv,5,RQ2,RQ2_completo.csv,24,2
+G03,ChEMBL: towards direct deposition of bioassay data,2019,https://pubmed.ncbi.nlm.nih.gov/30398643/,RQ1,RQ1_v3.csv,6,RQ3,RQ3_completo.csv,16,2
+G04,"Handbook of Chemoinformatics: From Data to Knowledge in 4 Volumes (Gasteiger, ed.)",2003,https://onlinelibrary.wiley.com/doi/epdf/10.1002/9783527618279.ch44g,RQ1,RQ1_v3.csv,12,RQ3,RQ3_completo.csv,32,2
+G05,Benchmarking Data Sets from PubChem BioAssay Data: Current Scenario and Room for Improvement,2020,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7352161/,RQ1,RQ1_v3.csv,14,RQ4,RQ4_completo.csv,19,3
+G05,Benchmarking Data Sets from PubChem BioAssay Data: Current Scenario and Room for Improvement,2020,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7352161/,RQ1,RQ1_v3.csv,14,RQ5,RQ5_completo.csv,13,3
+G06,Virtual screening of bioassay data,2009,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2820499/,RQ1,RQ1_v3.csv,15,RQ4,RQ4_completo.csv,21,2
+G07,Open Targets Platform: a unified resource for target-disease associations and therapeutic hypothesis building,2026,doi:10.1093/nar/gkag1232,RQ1,RQ1_v3.csv,20,RQ2,RQ2_completo.csv,31,2
+G08,Papyrus: a large-scale curated dataset aimed at bioactivity predictions (versao publicada),2023,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9824924/,RQ1,RQ1_v3.csv,36,RQ2,RQ2_completo.csv,19,2
+G09,"Computational analyses of mechanism of action (MoA): data, methods and integration",2021,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8827085/,RQ1,RQ1_v3.csv,40,RQ2,RQ2_completo.csv,25,2
+G10,Drug Target Commons 2.0: a community platform for systematic analysis of drug-target interaction profiles,2018,doi:10.1093/database/bay083,RQ1,RQ1_v3.csv,41,RQ2,RQ2_completo.csv,11,2
+G11,An automated tool for obtaining QSAR-ready series of compounds using semantic web technologies (Collector),2018,https://academic.oup.com/bioinformatics/article/34/1/131/4107533,RQ1,RQ1_v3.csv,43,RQ2,RQ2_completo.csv,20,2
+G12,Chemical databases: curation or integration by user-defined equivalence?,2015,https://www.sciencedirect.com/science/article/pii/S1740674915000062,RQ1,RQ1_v3.csv,44,RQ2,RQ2_completo.csv,21,2
+G13,Quantitative assessment of the expanding complementarity between public and commercial databases of bioactive compounds,2009,doi:10.1186/1758-2946-1-10,RQ1,RQ1_v3.csv,45,RQ2,RQ2_completo.csv,23,2
+G14,Parallel Worlds of Public and Commercial Bioactive Chemistry Data (Miniperspective),2014,https://pmc.ncbi.nlm.nih.gov/articles/PMC4360371/,RQ1,RQ1_v3.csv,46,RQ2,RQ2_completo.csv,22,2
+G15,Integracao de ferramentas em bio e ... (titulo truncado; Thiago Kelvin Brito Matos),2024,https://teses.usp.br/teses/disponiveis/75/75133/tde-29012024-105644/publico/ThiagoKelvinBritoMatosrevisada.pdf,RQ1,RQ1_v3.csv,52,RQ2,RQ2_completo.csv,33,2
+G16,Using Heterogeneous Information Sources for Understanding and Predicting Biological Effects of Compounds,2022,https://www.repository.cam.ac.uk/items/81507cf7-37bc-4537-9634-0a4f531be5e1,RQ1,RQ1_v3.csv,60,RQ2,RQ2_completo.csv,28,2
+G17,Integration of Phenotypic Drug Efficacy and Molecular Chemogenomic ... (titulo truncado),2024,https://research.vu.nl/en/publications/integration-of-phenotypic-drug-efficacy-and-molecular-chemogenomi/,RQ1,RQ1_v3.csv,61,RQ2,RQ2_completo.csv,27,2
+G18,Digital Alchemy: The Rise of Machine and Deep Learning in ... (titulo truncado),2025,https://pmc.ncbi.nlm.nih.gov/articles/PMC12295739/,RQ1,RQ1_v3.csv,65,RQ9,RQ9_completo.csv,17,2
+G19,A Consensus Compound/Bioactivity Dataset for Data-Driven Drug Design and Chemogenomics,2022,https://pmc.ncbi.nlm.nih.gov/articles/PMC9028877/,RQ2,RQ2_completo.csv,2,RQ3,RQ3_completo.csv,11,2
+G20,Drug Target Commons: A Community Effort to Build a Consensus Knowledge Base for Drug-Target Interactions,2018,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5814751/,RQ2,RQ2_completo.csv,10,RQ3,RQ3_completo.csv,17,2
+G21,ExCAPE-DB: an integrated large scale dataset facilitating Big Data analysis in chemogenomics,2017,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5340785/,RQ2,RQ2_completo.csv,14,RQ3,RQ3_completo.csv,15,2
+G22,Q-raKtion: A Semiautomated KNIME Workflow for Bioactivity Data Points Curation,2022,https://pubs.acs.org/doi/10.1021/acs.jcim.2c01199,RQ2,RQ2_completo.csv,15,RQ3,RQ3_completo.csv,5,2
+G23,Automated Framework for Developing Predictive Machine Learning Models for Data-Driven Drug Discovery,n/d,https://www.scielo.br/j/jbchs/a/QsHTMQgyK7zPGMtnrVYFh4b/?lang=en,RQ2,RQ2_completo.csv,16,RQ3,RQ3_completo.csv,7,3
+G23,Automated Framework for Developing Predictive Machine Learning Models for Data-Driven Drug Discovery,n/d,https://www.scielo.br/j/jbchs/a/QsHTMQgyK7zPGMtnrVYFh4b/?lang=en,RQ2,RQ2_completo.csv,16,RQ8,RQ8_completo.csv,4,3
+G24,The evolution of open science in cheminformatics,n/d,https://d-nb.info/1368797652/34,RQ2,RQ2_completo.csv,17,RQ8,RQ8_completo.csv,2,2
+G25,"Lost in Chemical Space, Found in Data: Machines learning from patterns in medicinal chemistry and toxicology",n/d,https://scholarlypublications.universiteitleiden.nl/access/item:4249922/view,RQ2,RQ2_completo.csv,29,RQ3,RQ3_completo.csv,22,4
+G25,"Lost in Chemical Space, Found in Data: Machines learning from patterns in medicinal chemistry and toxicology",n/d,https://scholarlypublications.universiteitleiden.nl/access/item:4249922/view,RQ2,RQ2_completo.csv,29,RQ4,RQ4_completo.csv,15,4
+G25,"Lost in Chemical Space, Found in Data: Machines learning from patterns in medicinal chemistry and toxicology",n/d,https://scholarlypublications.universiteitleiden.nl/access/item:4249922/view,RQ2,RQ2_completo.csv,29,RQ5,RQ5_completo.csv,12,4
+G26,Tese de doutorado sobre o banco ligante-alvo DELTA (titulo a confirmar),n/d,https://air.unimi.it/retrieve/f01c9137-c00d-40a3-b958-c86d18411e88/phd_unimi_R14161.pdf,RQ2,RQ2_completo.csv,30,RQ3,RQ3_completo.csv,24,3
+G26,Tese de doutorado sobre o banco ligante-alvo DELTA (titulo a confirmar),n/d,https://air.unimi.it/retrieve/f01c9137-c00d-40a3-b958-c86d18411e88/phd_unimi_R14161.pdf,RQ2,RQ2_completo.csv,30,RQ4,RQ4_completo.csv,17,3
+G27,Data curation in cheminformatics: importance and implementation,2026,https://link.springer.com/article/10.1186/s13321-026-01174-w,RQ3,RQ3_completo.csv,2,RQ4,RQ4_completo.csv,3,4
+G27,Data curation in cheminformatics: importance and implementation,2026,https://link.springer.com/article/10.1186/s13321-026-01174-w,RQ3,RQ3_completo.csv,2,RQ6,RQ6_completo.csv,2,4
+G27,Data curation in cheminformatics: importance and implementation,2026,https://link.springer.com/article/10.1186/s13321-026-01174-w,RQ3,RQ3_completo.csv,2,RQ9,RQ9_completo.csv,2,4
+G28,CAPRICHO: Interpretable Quality Flagging and Flexible ChEMBL Bioactivity Curation for QSAR Modeling,2026,https://europepmc.org/article/MED/42912927,RQ3,RQ3_completo.csv,3,RQ5,RQ5_completo.csv,3,2
+G29,Balancing Data Quantity and Quality: Evaluating Curation Strategies for Bioactivity Prediction in Lead Optimization,2026,https://europepmc.org/article/MED/42335255,RQ3,RQ3_completo.csv,4,RQ5,RQ5_completo.csv,4,2
+G30,Machine learning based software tools and computational strategies for QSAR modeling,2026,https://link.springer.com/article/10.1007/S44371-026-00663-Z,RQ3,RQ3_completo.csv,6,RQ8,RQ8_completo.csv,3,2
+G31,QSAR-Lit: A No-Code Platform for Predictive QSAR Model Development - From Data Curation to Virtual Screening,n/d,https://www.scielo.br/j/jbchs/a/JDcD6mrc6YWbJgzt9YKwdgv/?lang=en,RQ3,RQ3_completo.csv,8,RQ8,RQ8_completo.csv,5,2
+G32,Defining the Data set Defines the QSAR Claim,2026,https://pmc.ncbi.nlm.nih.gov/articles/PMC13014448/,RQ3,RQ3_completo.csv,9,RQ4,RQ4_completo.csv,5,5
+G32,Defining the Data set Defines the QSAR Claim,2026,https://pmc.ncbi.nlm.nih.gov/articles/PMC13014448/,RQ3,RQ3_completo.csv,9,RQ5,RQ5_completo.csv,5,5
+G32,Defining the Data set Defines the QSAR Claim,2026,https://pmc.ncbi.nlm.nih.gov/articles/PMC13014448/,RQ3,RQ3_completo.csv,9,RQ7,RQ7_completo.csv,4,5
+G32,Defining the Data set Defines the QSAR Claim,2026,https://pmc.ncbi.nlm.nih.gov/articles/PMC13014448/,RQ3,RQ3_completo.csv,9,RQ9,RQ9_completo.csv,3,5
+G33,A Systematic Survey and Benchmark of Deep Learning for Molecular Property Prediction in the Foundation Model Era,2026,https://arxiv.org/html/2604.16586v1,RQ3,RQ3_completo.csv,10,RQ4,RQ4_completo.csv,9,3
+G33,A Systematic Survey and Benchmark of Deep Learning for Molecular Property Prediction in the Foundation Model Era,2026,https://arxiv.org/html/2604.16586v1,RQ3,RQ3_completo.csv,10,RQ8,RQ8_completo.csv,6,3
+G34,"Activity, assay and target data curation and quality in the ChEMBL database",2015,doi:10.1007/s10822-015-9860-5,RQ3,RQ3_completo.csv,13,RQ5,RQ5_completo.csv,9,3
+G34,"Activity, assay and target data curation and quality in the ChEMBL database",2015,doi:10.1007/s10822-015-9860-5,RQ3,RQ3_completo.csv,13,RQ6,RQ6_completo.csv,4,3
+G35,"Best Practices for QSAR Model Development, Validation, and Exploitation",2010,doi:10.1002/minf.201000061,RQ3,RQ3_completo.csv,18,RQ4,RQ4_completo.csv,13,2
+G36,QSAR modeling: where have you been? Where are you going to?,2014,https://pubmed.ncbi.nlm.nih.gov/24351051/,RQ3,RQ3_completo.csv,19,RQ4,RQ4_completo.csv,14,2
+G37,connecting large datasets with machine learning in a drug ... (titulo truncado no resultado),n/d,https://scholarlypublications.universiteitleiden.nl/access/item:3753426/view,RQ3,RQ3_completo.csv,23,RQ4,RQ4_completo.csv,16,2
+G38,Importance of Data Curation in QSAR Studies Especially While Modeling Large-Size Datasets (cap. de Ecotoxicological QSARs),n/d,doi:10.1007/978-1-0716-0150-1_5,RQ3,RQ3_completo.csv,31,RQ4,RQ4_completo.csv,18,2
+G39,High-Throughput Screening Assay Datasets from the PubChem Database,2017,https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5962024/,RQ3,RQ3_completo.csv,33,RQ4,RQ4_completo.csv,20,2
+G40,WelQrate: Defining the Gold Standard in Small Molecule Drug Discovery Benchmarking,2024,https://proceedings.neurips.cc//paper_files/paper/2024/file/5f2f8305cd1c5be7e8319aea306388ce-Paper-Datasets_and_Benchmarks_Track.pdf,RQ3,RQ3_completo.csv,34,RQ4,RQ4_completo.csv,22,2
+G41,ChEMBL_Structure_Pipeline (repositorio de software),2019,https://github.com/chembl/chembl_structure_pipeline,RQ3,RQ3_completo.csv,36,RQ8,RQ8_completo.csv,13,2
+G42,Determining the Predictive Limit of QSAR Models (QSAR 2021),2021,https://cfpub.epa.gov/si/si_public_record_Report.cfm?Lab=CCTE&dirEntryId=352425,RQ3,RQ3_completo.csv,39,RQ4,RQ4_completo.csv,36,2
+G43,Influence of data curation on QSAR Modeling - examining issues of quality versus quantity of data (EPA),n/d,https://cfpub.epa.gov/si/si_public_file_download.cfm?p_download_id=527387,RQ3,RQ3_completo.csv,40,RQ4,RQ4_completo.csv,30,2
+G44,Combining IC50 or Ki Values from Different Sources Is a Source of Significant Noise,2024,https://pubs.acs.org/doi/full/10.1021/acs.jcim.4c00049,RQ4,RQ4_completo.csv,2,RQ5,RQ5_completo.csv,2,2
+G45,MolJam: A Multidimensional Framework for Assessing Molecular Dataset Quality and Its Impact on Machine Learning,2026,https://www.biorxiv.org/content/10.64898/2026.08.21.746384v1.full,RQ4,RQ4_completo.csv,6,RQ9,RQ9_completo.csv,4,2
+G46,Auditing widely used biomolecular benchmarks reveals systematic data inconsistencies,2026,https://pmc.ncbi.nlm.nih.gov/articles/PMC13425739/,RQ4,RQ4_completo.csv,7,RQ5,RQ5_completo.csv,6,3
+G46,Auditing widely used biomolecular benchmarks reveals systematic data inconsistencies,2026,https://pmc.ncbi.nlm.nih.gov/articles/PMC13425739/,RQ4,RQ4_completo.csv,7,RQ9,RQ9_completo.csv,5,3
+G47,Data Leakage and Redundancy in the LIT-PCBA Benchmark,2025,https://arxiv.org/pdf/2507.21404v1.pdf,RQ4,RQ4_completo.csv,8,RQ9,RQ9_completo.csv,6,2
+G48,Data splitting to avoid information leakage with DataSAIL,2025,https://www.nature.com/articles/s41467-025-58606-8,RQ4,RQ4_completo.csv,10,RQ8,RQ8_completo.csv,7,2
+G49,The pursuit of accurate predictive models of the bioactivity of small molecules,2024,https://pubs.rsc.org/en/content/articlepdf/2024/sc/d3sc05534e,RQ4,RQ4_completo.csv,12,RQ5,RQ5_completo.csv,7,2
+G50,Experimental Errors in QSAR Modeling Sets: What We Can Do and What We Cannot Do,2017,https://pubs.acs.org/doi/10.1021/acsomega.7b00274,RQ4,RQ4_completo.csv,29,RQ5,RQ5_completo.csv,14,2
+G51,Coverage bias in small molecule machine learning,2025,https://www.nature.com/articles/s41467-024-55462-w,RQ4,RQ4_completo.csv,35,RQ9,RQ9_completo.csv,11,2
+G52,"Are we fitting data or noise? Analysing the predictive power of commonly used datasets in drug-, materials-, and molecular-discovery",2025,https://pubs.rsc.org/en/content/articlepdf/2025/fd/d4fd00091a,RQ4,RQ4_completo.csv,40,RQ5,RQ5_completo.csv,15,2
+G53,Implementation of FAIR Practices in Computational Metabolomics Workflows: A Case Study,n/d,https://chemrxiv.org/engage/api-gateway/chemrxiv/assets/orp/resource/item/6583142be9ebbb4db95c9dc7/original/implementation-of-fair-practices-in-computational-metabolomics-workflows-a-case-study.pdf,RQ6,RQ6_completo.csv,3,RQ7,RQ7_completo.csv,8,3
+G53,Implementation of FAIR Practices in Computational Metabolomics Workflows: A Case Study,n/d,https://chemrxiv.org/engage/api-gateway/chemrxiv/assets/orp/resource/item/6583142be9ebbb4db95c9dc7/original/implementation-of-fair-practices-in-computational-metabolomics-workflows-a-case-study.pdf,RQ6,RQ6_completo.csv,3,RQ8,RQ8_completo.csv,11,3
+G54,Best Practices for QSAR Model Reporting,2018,doi:10.1289/EHP3264,RQ6,RQ6_completo.csv,6,RQ7,RQ7_completo.csv,9,3
+G54,Best Practices for QSAR Model Reporting,2018,doi:10.1289/EHP3264,RQ6,RQ6_completo.csv,6,RQ8,RQ8_completo.csv,12,3
+G55,ApisTox: a new benchmark dataset for the classification of small molecules toxicity on honey bees,2025,https://www.nature.com/articles/s41597-024-04232-w,RQ7,RQ7_completo.csv,5,RQ8,RQ8_completo.csv,8,2
+G56,SynRXN: An Open Benchmark and Curated Dataset for Computational Reaction Modeling,2026,https://www.nature.com/articles/s41597-026-07260-w,RQ7,RQ7_completo.csv,6,RQ8,RQ8_completo.csv,9,2
+G57,Foundation and Multimodal Models for Drug Discovery in ...,2026,https://onlinelibrary.wiley.com/doi/10.1002/minf.70027,RQ7,RQ7_completo.csv,7,RQ8,RQ8_completo.csv,10,2
